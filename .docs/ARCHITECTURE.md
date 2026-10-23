@@ -1,0 +1,34 @@
+# Architecture
+
+Stable, project-wide. One line per rule. `[built]` = in the code today; `[target]` = decided, not built yet.
+Reasons and history: `DECISIONS.md` (read on demand). Code is the source of truth; flag any disagreement.
+
+## Product
+- [built] Static single-page landing site for the Animal & Cia veterinary clinic in Brumado, BA, focused on local SEO and accessibility.
+- [built] Sections: Header, Hero, Services (`#servicos`), About (`#sobre`), Location (`#localizacao`), Contact and Footer (`#contato`). Blueprint and clinic data: `.agent/ui-spec.md`.
+
+## Topology and hosting
+- [built] Single repo, public on GitHub. Branch `main`.
+- [built] GitHub Actions (`.github/workflows/ci.yml`) runs lint, type-check and the static export build.
+- [target] Hosting on Cloudflare Pages from the `/out` export, with the production domain, DNS and SSL.
+
+## Frontend / Modules
+- [built] Next.js App Router with `output: 'export'` and `images.unoptimized: true`. No backend, API routes, database or runtime server code.
+- [built] TypeScript strict, zero `any`. Tailwind CSS v4 and Framer Motion.
+- [built] Components live in `src/components/<section>/`: about, contact, hero, layout, location, seo, services.
+- [built] All UI copy lives in the `CONTENT` constant in `src/constants/content.ts`. Business data (address, WhatsApp, hours) lives in `src/constants/clinic-info.ts`. Never hardcode copy in components.
+- [built] Global constants are typed with explicit interfaces from `src/types/index.ts`, not just `as const`.
+- [built] Design tokens (`colors.ts`, `typography.ts`) and reusable Tailwind class strings (`classes.ts`) live in `src/design-system/`. No arbitrary hex values in components.
+- [built] Only visual tokens go into `classes.ts`. Structural layout classes (grid, flex, margins, padding) stay inline in the JSX.
+- [built] Tailwind is written mobile-first (`md:`, `lg:`, `xl:` to scale up).
+- [built] Icons are raw inline SVGs. `lucide-react` and other icon libraries are banned.
+- [built] Images use native `<img>` with explicit `width`/`height` and manual `.webp` assets. Do not rely on `next/image` optimization.
+- [built] Local SEO through JSON-LD (`LocalBusinessSchema.tsx`) and metadata in `layout.tsx`, `lang="pt-BR"`.
+
+## Data
+- [built] No user data, forms, cookies or analytics. Everything shipped is public clinic information.
+
+## Security and privacy
+- [built] No secrets in the project. `.env*` stays ignored.
+- [built] Accessibility: semantic HTML5 landmarks, valid heading hierarchy, descriptive `aria-label` on interactive elements.
+- [target] Lighthouse 100/100 on the final build.
