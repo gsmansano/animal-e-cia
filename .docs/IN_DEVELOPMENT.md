@@ -7,7 +7,7 @@ Backlog: `BACKLOG.md` (read only when asked).
 - Documentation migration to the `_starter` layout, then project cleanup, refactor and dependency upgrade (branch `chore/project-cleanup-refactor-upgrade`). Scope of the cleanup: TBD.
 
 ## Next up (max 3)
-- TBD (candidates in `BACKLOG.md`: Cloudflare Pages deploy, domain and DNS)
+- TBD (board in `BACKLOG.md`: SEO-01..04, UI-02, INF-02)
 
 ## Blocked
 - None.
@@ -20,4 +20,4 @@ Backlog: `BACKLOG.md` (read only when asked).
 - Latest log: `.agents/logs/2026-08-25_changelog.md`.
 
 ## Active risks
-- None known.
+- Every merge to `main` goes live automatically on https://animalecia.vet.br/ via Cloudflare.

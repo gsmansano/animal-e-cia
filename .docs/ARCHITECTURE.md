@@ -10,7 +10,7 @@ Reasons and history: `DECISIONS.md` (read on demand). Code is the source of trut
 ## Topology and hosting
 - [built] Single repo, public on GitHub. Branch `main`.
 - [built] GitHub Actions (`.github/workflows/ci.yml`) runs lint, type-check and the static export build.
-- [target] Hosting on Cloudflare Pages from the `/out` export, with the production domain, DNS and SSL.
+- [built] Hosting on Cloudflare, serving the `/out` export at https://animalecia.vet.br/. Every update to `main` is picked up and published automatically. Remaining setup checks: INF-02 in `BACKLOG.md`.
 
 ## Frontend / Modules
 - [built] Next.js App Router with `output: 'export'` and `images.unoptimized: true`. No backend, API routes, database or runtime server code.
@@ -24,6 +24,9 @@ Reasons and history: `DECISIONS.md` (read on demand). Code is the source of trut
 - [built] Icons are raw inline SVGs. `lucide-react` and other icon libraries are banned.
 - [built] Images use native `<img>` with explicit `width`/`height` and manual `.webp` assets. Do not rely on `next/image` optimization.
 - [built] Local SEO through JSON-LD (`LocalBusinessSchema.tsx`) and metadata in `layout.tsx`, `lang="pt-BR"`.
+
+- [target] Reusable template: a new business site is made by changing mostly `src/constants/` and `src/design-system/` (plus images in `public/`). No business-specific text, number, URL or color outside those folders. Not met yet; see TPL items in `BACKLOG.md`.
+- [target] Partnerships (first: PetLife) are entries in a generic `PARTNERS` list in constants; the section hides when the list is empty.
 
 ## Data
 - [built] No user data, forms, cookies or analytics. Everything shipped is public clinic information.
