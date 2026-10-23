@@ -19,6 +19,8 @@ Reasons and history. Newest last. Not imported at startup; read when asked.
 - 2026-10-23 **Easy to edit and reusable as a template is a key requirement.** Cloning the repo and editing mostly constants and design-system must produce a new business site. Shapes every refactor: data in constants, components generic.
 - 2026-10-23 **Partners are a generic list, PetLife first.** PetLife is an animal health plan provider in partnership with the clinic; future partnerships are new entries.
 
+- 2026-10-23 **Single long-lived branch (`chore/project-cleanup-refactor-upgrade`) for the whole cleanup, refactor and upgrade.** The site is non-critical and has no sensitive data; a few hours or days of a broken deploy is acceptable. Roadmap: `.agent/project-roadmap.md`.
+
 ## Open
 - Remove `.agent/` (rules, roadmap, ui-spec, `.logs`) after review? Contents were folded or linked, originals kept.
 - Google Business Profile is managed by the owner's brother; access to be requested (SEO-05).
