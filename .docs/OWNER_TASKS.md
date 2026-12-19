@@ -2,15 +2,18 @@
 
 Things only the owner can do: accounts, access and clinic facts. Each item says what to do and what to send back. Updated: 2026-12-19.
 
-## 1. Answer a few clinic questions (blocks CP8 and CP9)
-Send short answers in chat; they become site copy and structured data.
-- **Emergencies:** do you attend urgências? Only during opening hours, or also outside them (with a phone number)?
-- **Appointments:** walk-in, booked by WhatsApp, or both?
-- **Payment:** which methods (Pix, cards, cash, installments)?
-- **Exotic animals:** the site already lists "Animais Exóticos" (live since 2026-08-29). Which species do you see (birds, rabbits, rodents, reptiles)? Naming them helps people who search for "veterinário de coelho em Brumado" and similar.
-- **Extra services:** pharmacy, bath and grooming, pet shop, home visits? The old metadata mentioned "farmácia veterinária".
-- **Price range:** OK to show a general level such as "$$" in Google data, or leave it out? (Leaving it out is fine.)
-- **Team:** only Dra. Lila on the site, or other vets too? For each extra person: name, role, a short bio and a photo.
+## 1. Clinic questions (answered 2026-12-19)
+Answered and used in the FAQ (CP9): appointments, payment, blood test timing, surgeries, exotics, pharmacy and pet shop, parking.
+Decisions from the answers:
+- Emergencies are case by case for known patients only; the site does not market urgências (drops UI-04). Do not call the clinic a hospital.
+- Installments (up to 12x) exist but are not advertised.
+- Exotics stay low-key: the service card and one FAQ answer (rabbits, birds, turtles); no species list elsewhere.
+- No orthopedic (bone) surgery, bath and grooming, home visits or pet food.
+
+- The site does not list prices, vaccine types or a price range, and shows only Dra. Lila on the team.
+- "Mais de 30 anos de experiência" refers to Dra. Lila's career. She opened the clinic in Brumado about 30 years ago under the same name, left for some years, then reopened it.
+
+Nothing open in this section.
 
 ## 2. Google Search Console (after v2 is live; about 15 minutes)
 Shows how Google sees the site and which searches bring visitors.
