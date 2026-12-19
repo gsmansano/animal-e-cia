@@ -1,6 +1,7 @@
 'use client';
 
 import { CONTENT } from '@/constants/content';
+import { SECTION } from '@/design-system/classes';
 import { ChevronUpIcon } from '@/components/icons';
 
 export function BackToTopButton() {
@@ -11,7 +12,7 @@ export function BackToTopButton() {
   return (
     <button
       onClick={handleScrollToTop}
-      className="flex items-center gap-2 text-sm font-bold text-white hover:text-white/80 transition-colors group"
+      className={SECTION.footer.backToTop}
       aria-label={CONTENT.footer.backToTop.label}
     >
       <span className="hidden md:inline">{CONTENT.footer.backToTop.label}</span>

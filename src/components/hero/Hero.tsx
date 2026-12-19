@@ -16,7 +16,7 @@ export function Hero() {
             {CONTENT.hero.subtitle}
           </p>
           <div className="motion-safe:animate-rise [animation-delay:400ms]">
-            <WhatsAppButton label={CONTENT.hero.cta} ariaLabel={CONTENT.hero.ctaAriaLabel} />
+            <WhatsAppButton label={CONTENT.hero.cta} />
           </div>
         </div>
 

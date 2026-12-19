@@ -78,7 +78,6 @@ export function Header() {
 
         <WhatsAppButton
           label={CONTENT.header.cta}
-          ariaLabel={CONTENT.header.ctaAriaLabel}
           className="border-2 border-white shadow-md"
           labelClassName="hidden md:inline"
         />

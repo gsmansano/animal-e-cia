@@ -30,7 +30,7 @@ export function Contact() {
                   {CLINIC_INFO.whatsapp.display}
                 </a>
               </p>
-              <WhatsAppButton label={CONTENT.contact.buttonText} ariaLabel={CONTENT.contact.buttonAriaLabel} />
+              <WhatsAppButton label={CONTENT.contact.buttonText} />
             </div>
 
             <SocialLinks

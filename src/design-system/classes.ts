@@ -4,8 +4,8 @@ export const GLOBAL = {
   sectionTitle: "font-heading text-3xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-bold text-green-dark after:block after:w-16 after:h-1 after:mt-4 after:rounded-full after:bg-pink",
   sectionTitleCentered: "after:mx-auto",
   sectionLead: "text-slate-600 text-lg xl:text-xl",
-  primaryButton: "inline-block bg-pink text-white font-bold py-3 px-6 rounded-lg hover:bg-pink/90 transition-colors",
-  secondaryButton: "inline-block bg-green-dark text-white font-bold py-3 px-6 rounded-lg hover:bg-green-dark/90 transition-colors",
+  primaryButton: "inline-flex items-center justify-center gap-2 whitespace-nowrap bg-pink text-white font-bold py-3 px-6 rounded-lg hover:bg-pink/90 transition-colors",
+  secondaryButton: "inline-flex items-center justify-center gap-2 whitespace-nowrap bg-green-dark text-white font-bold py-3 px-6 rounded-lg hover:bg-green-dark/90 transition-colors",
   mainWrapper: "relative z-0 after:absolute after:inset-0 after:pointer-events-none after:z-0 after:bg-[url('/images/logo-background.png')] after:bg-[length:1000px_1000px] after:bg-repeat after:opacity-[0.25] after:mix-blend-multiply",
 } as const;
 
@@ -15,7 +15,7 @@ export const SECTION = {
     navLink: "font-bold transition-colors",
     navLinkIdle: "text-green-dark hover:text-pink",
     navLinkActive: "text-pink",
-    mobileMenuBtn: "text-white p-2 rounded-lg focus-visible:outline-2 focus-visible:outline-white",
+    mobileMenuBtn: "text-green-dark p-2 rounded-lg focus-visible:outline-2 focus-visible:outline-green-dark",
     navMobileDrawer: "bg-white border-2 border-green-light rounded-2xl shadow-xl",
     mobileNavLink: "block font-bold py-3 px-4 text-center rounded-xl transition-colors",
     mobileNavLinkIdle: "text-green-dark hover:bg-green-light/10",
@@ -41,7 +41,7 @@ export const SECTION = {
     imageOffsetBackground: "bg-pink/20 rounded-2xl",
     image: "bg-slate-100 rounded-2xl shadow-lg",
     name: "font-heading text-2xl lg:text-2xl xl:text-3xl 2xl:text-4xl font-bold text-green-dark",
-    role: "inline-block mt-3 rounded-full bg-pink/10 px-4 py-1 text-pink font-semibold text-sm md:text-base",
+    role: "inline-block mt-3 rounded-full bg-white border border-pink/30 px-4 py-1 text-pink font-semibold text-sm md:text-base",
     bioText: "text-base xl:text-lg text-slate-600 leading-relaxed",
   },
   
@@ -66,8 +66,9 @@ export const SECTION = {
   },
 
   footer: {
-    wrapper: "bg-green-light py-6",
-    link: "text-white hover:text-white/80 transition-colors",
+    wrapper: "bg-green-dark py-6",
+    link: "text-white hover:text-green-light transition-colors",
+    backToTop: "flex items-center gap-2 text-sm font-bold text-white hover:text-green-light transition-colors group",
     copyright: "text-center text-sm font-medium text-white",
   },
 } as const;

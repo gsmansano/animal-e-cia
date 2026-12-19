@@ -33,8 +33,8 @@ export function About() {
               </div>
               
               <div className="space-y-4">
-                {member.bio.map((paragraph, pIndex) => (
-                  <p key={pIndex} className={SECTION.about.bioText}>
+                {member.bio.map((paragraph) => (
+                  <p key={paragraph} className={SECTION.about.bioText}>
                     {paragraph}
                   </p>
                 ))}

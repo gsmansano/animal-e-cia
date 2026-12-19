@@ -11,14 +11,12 @@ export const CONTENT: ContentDictionary = {
       { label: 'Contato', href: '#contato' },
     ],
     cta: "Fale com a gente!",
-    ctaAriaLabel: "Fale com a gente no WhatsApp",
     menuAriaLabel: "Abrir menu",
   },
   hero: {
     title: "Clínica Veterinária em Brumado: Animal & Cia, o\u00A0Cuidado que seu Pet Merece",
     subtitle: "No Centro Veterinário Animal & Cia em Brumado, oferecemos estrutura completa, profissionais qualificados e muito amor para cuidar da saúde do seu melhor amigo.",
     cta: "Como podemos ajudar?",
-    ctaAriaLabel: "Fale com a gente no WhatsApp",
   },
   services: {
     sectionTitle: "Nossos Serviços",
@@ -141,7 +139,6 @@ export const CONTENT: ContentDictionary = {
     sectionTitle: "Fale com a gente!",
     sectionSubtitle: "Tem alguma dúvida ou precisa agendar uma consulta? Nossa equipe está pronta para atender você e o seu pet com todo o carinho.",
     buttonText: "Tirar Dúvidas",
-    buttonAriaLabel: "Chame no WhatsApp",
     phoneAriaLabel: "Ligar para a Animal & Cia",
     qrHelper: "Escaneie para falar conosco",
   },
@@ -149,6 +146,7 @@ export const CONTENT: ContentDictionary = {
     followAriaPrefix: "Siga-nos no",
   },
   whatsapp: {
+    channelName: "WhatsApp",
     prefilledMessage: "Olá! Vim pelo site e gostaria de mais informações.",
   },
   footer: {

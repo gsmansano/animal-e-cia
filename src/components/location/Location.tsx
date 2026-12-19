@@ -57,7 +57,7 @@ export function Location() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={CONTENT.location.routeAriaLabel}
-              className={`${GLOBAL.secondaryButton} !inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap`}
+              className={GLOBAL.secondaryButton}
             >
               <MapPinIcon className="w-5 h-5" />
               <span>{CONTENT.location.routeButton}</span>

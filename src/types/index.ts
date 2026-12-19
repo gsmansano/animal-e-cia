@@ -82,14 +82,12 @@ export interface ContentDictionary {
   header: {
     navLinks: NavLink[];
     cta: string;
-    ctaAriaLabel: string;
     menuAriaLabel: string;
   };
   hero: {
     title: string;
     subtitle: string;
     cta: string;
-    ctaAriaLabel: string;
   };
   services: {
     sectionTitle: string;
@@ -122,7 +120,6 @@ export interface ContentDictionary {
     sectionTitle: string;
     sectionSubtitle: string;
     buttonText: string;
-    buttonAriaLabel: string;
     phoneAriaLabel: string;
     qrHelper: string;
   };
@@ -130,6 +127,7 @@ export interface ContentDictionary {
     followAriaPrefix: string;
   };
   whatsapp: {
+    channelName: string;
     prefilledMessage: string;
   };
   footer: {
