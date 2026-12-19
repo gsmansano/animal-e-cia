@@ -21,6 +21,8 @@ Reasons and history. Newest last. Not imported at startup; read when asked.
 
 - 2026-10-23 **Single long-lived branch (`chore/project-cleanup-refactor-upgrade`) for the whole cleanup, refactor and upgrade.** The site is non-critical and has no sensitive data; a few hours or days of a broken deploy is acceptable. Roadmap: `.agent/project-roadmap.md`.
 
+- 2026-12-19 **`www.animalecia.vet.br` redirects (301) to `https://animalecia.vet.br`.** The apex is the single canonical host; `www` is a proxied placeholder DNS record (`AAAA 100::`) plus a Cloudflare redirect rule on the hostname, keeping the path and query string. Domain is registered at registro.br with DNS on Cloudflare.
+
 ## Open
 - Remove `.agent/` (rules, roadmap, ui-spec, `.logs`) after review? Contents were folded or linked, originals kept.
 - Google Business Profile is managed by the owner's brother; access to be requested (SEO-05).

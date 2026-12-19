@@ -10,7 +10,7 @@ Reasons and history: `DECISIONS.md` (read on demand). Code is the source of trut
 ## Topology and hosting
 - [built] Single repo, public on GitHub. Branch `main`.
 - [built] GitHub Actions (`.github/workflows/ci.yml`) runs lint, type-check and the static export build.
-- [built] Hosting on Cloudflare, serving the `/out` export at https://animalecia.vet.br/. Every update to `main` is picked up and published automatically. Remaining setup checks: INF-02 in `BACKLOG.md`.
+- [built] Hosting on Cloudflare, serving the `/out` export at https://animalecia.vet.br/. Every update to `main` is picked up and published automatically. Domain registered at registro.br, DNS on Cloudflare; `www` redirects (301) to the apex.
 
 ## Frontend / Modules
 - [built] Next.js App Router with `output: 'export'` and `images.unoptimized: true`. No backend, API routes, database or runtime server code.

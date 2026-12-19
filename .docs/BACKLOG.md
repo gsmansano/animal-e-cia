@@ -16,7 +16,6 @@ Production site: https://animalecia.vet.br/ (Cloudflare, auto-deploys from `main
 - UI-02 | 2 | WhatsApp links with a prefilled message, plus a `tel:` link [S] | Code
 - TPL-01 | 2 | Single source of truth for business data: everything business-specific comes from constants; `layout.tsx` metadata and JSON-LD derive from it [M] | Code
 - REF-05 | 2 | Move hardcoded copy and `aria-label`/`alt` texts into `CONTENT`; replace hex values with tokens; hoist repeated classes (part of TPL) [M] | Code
-- INF-02 | 2 | Confirm the Cloudflare setup: build output `out`, deploy from `main`, SSL, www redirect [S] | Ops
 
 ## SEO
 - SEO-01 | 2 | `metadataBase` (https://animalecia.vet.br), canonical, `app/robots.ts`, `app/sitemap.ts` [S] | Code
@@ -69,9 +68,10 @@ Decide with effort versus return in mind. The aim is to know whether the site br
 - ANA-02 | 4 | WhatsApp/Instagram click tracking (custom events). Return: the only way to count leads. Effort: M, needs a tool beyond ANA-01 (for example Plausible or GA4) and possibly a consent notice. Decide after ANA-01 shows real traffic [M] | Code
 
 ## Infrastructure (INF)
-- INF-02 | 2 | Confirm the Cloudflare setup (mostly done per the owner): build command, output `out`, auto-deploy from `main`, SSL, www to apex redirect. Remember every merge to `main` goes live [S] | Ops
+- INF-03 | 4 | Cloudflare build consistency: pin `NODE_VERSION` (CI uses 20, Cloudflare uses its v3 default) and optionally switch the build command from `npx next build` to `npm run build` [S] | Ops
 
 ## DONE
 - INF-01 | 2026-08-25 | GitHub Actions CI: lint, type-check and static export build | Code
 - DOC-01 | 2026-10-23 | Migrate documentation to the `_starter` structure | Docs
 - DOC-02 | 2026-10-23 | Reconcile `README.md` and `.agent/agent-rules.md` with the code | Docs
+- INF-02 | 2026-12-19 | Cloudflare setup confirmed: build output `out`, auto-deploy from `main`, HTTP to HTTPS redirect; `www` added (proxied DNS record + 301 redirect rule to apex) | Ops
