@@ -126,3 +126,14 @@ export interface ContentDictionary {
     };
   };
 }
+
+export interface SeoMetadata {
+  title: string;
+  titleTemplate: string;
+  description: string;
+  openGraph: {
+    title: string;
+    description: string;
+    locale: string;
+  };
+}

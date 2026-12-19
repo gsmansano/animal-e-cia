@@ -3,6 +3,8 @@ import { Barlow, Montserrat } from "next/font/google";
 import { LocalBusinessSchema } from "@/components/seo/LocalBusinessSchema";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { CLINIC_INFO } from "@/constants/clinic-info";
+import { SEO } from "@/constants/seo";
 import "./globals.css";
 
 const barlow = Barlow({
@@ -18,34 +20,24 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(CLINIC_INFO.siteUrl),
   title: {
-    default: "Animal & Cia | Centro Veterinário em Brumado - BA",
-    template: "%s | Animal & Cia",
+    default: SEO.title,
+    template: SEO.titleTemplate,
   },
-  description:
-    "Centro Veterinário referência em Brumado, Bahia. Oferecemos consultas, exames de sangue, raio-x, ultrassom, cirurgias e internação para o seu pet.",
-  keywords: [
-    "centro veterinário",
-    "clínica veterinária",
-    "Brumado",
-    "Bahia",
-    "veterinário",
-    "exames veterinários",
-    "raio-x animal",
-    "ultrassom veterinário",
-    "cirurgia veterinária",
-    "internação pet",
-    "farmácia veterinária",
-  ],
+  description: SEO.description,
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: "Animal & Cia | Centro Veterinário em Brumado",
-    description:
-      "Centro Veterinário referência em Brumado, Bahia. Oferecemos consultas, exames laboratoriais, imagem, cirurgias e internação.",
-    locale: "pt_BR",
-    type: "website",
+    title: SEO.openGraph.title,
+    description: SEO.openGraph.description,
+    url: '/',
+    siteName: CLINIC_INFO.name,
+    locale: SEO.openGraph.locale,
+    type: 'website',
   },
 };
-
 
 export default function RootLayout({
   children,
