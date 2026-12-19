@@ -2,6 +2,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CONTENT } from "@/constants/content";
 import { CLINIC_INFO } from "@/constants/clinic-info";
 import { IMAGES } from "@/constants/images";
+import { formatPeriods } from "@/utils/opening-hours";
 import { SECTION, GLOBAL } from "@/design-system/classes";
 import { MapPinIcon } from "@/components/icons";
 import { StaticImage } from "@/components/ui/StaticImage";
@@ -25,9 +26,9 @@ export function Location() {
 
           <div className="space-y-2">
             <p className="font-bold text-green-dark">{CONTENT.location.hoursLabel}:</p>
-            {CLINIC_INFO.hours.map((h, i) => (
-              <p key={i} className="text-slate-600">
-                <span className="font-bold">{h.label}:</span> {h.time}
+            {CLINIC_INFO.hours.map((h) => (
+              <p key={h.label} className="text-slate-600">
+                <span className="font-bold">{h.label}:</span> {formatPeriods(h.periods)}
               </p>
             ))}
           </div>
@@ -75,7 +76,7 @@ export function Location() {
           <div className="col-span-1 aspect-square flex items-center justify-center">
             <iframe
               title={CONTENT.location.mapTitle}
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d483.48180580202455!2d-41.666202845863346!3d-14.203299639507437!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7444be163bea573%3A0xb1b466cb15fe29e9!2sAnimal%20%26%20Cia%20-%20Centro%20Veterin%C3%A1rio!5e0!3m2!1sen!2sbr!4v1787424437060!5m2!1sen!2sbr"
+              src={CLINIC_INFO.address.mapEmbedUrl}
               className={`${SECTION.location.bentoItem} shadow-glow-light w-full h-full`}
               style={{ border: 0 }}
               allowFullScreen={false}

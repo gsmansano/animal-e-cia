@@ -1,5 +1,19 @@
+export type DayOfWeek = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
+
+export interface OpeningPeriod {
+  opens: string;
+  closes: string;
+}
+
+export interface OpeningHours {
+  label: string;
+  days: DayOfWeek[];
+  periods: OpeningPeriod[];
+}
+
 export interface ClinicInfo {
   name: string;
+  siteUrl: string;
   whatsapp: {
     number: string;
     display: string;
@@ -10,9 +24,12 @@ export interface ClinicInfo {
     neighborhood: string;
     city: string;
     state: string;
+    stateCode: string;
+    country: string;
     cep: string;
     full: string;
     googleMapsRouteLink: string;
+    mapEmbedUrl: string;
     coordinates: {
       latitude: number;
       longitude: number;
@@ -28,10 +45,7 @@ export interface ClinicInfo {
       link: string;
     };
   };
-  hours: {
-    label: string;
-    time: string;
-  }[];
+  hours: OpeningHours[];
 }
 
 export interface ImageAsset {

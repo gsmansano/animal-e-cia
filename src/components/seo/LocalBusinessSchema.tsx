@@ -13,33 +13,21 @@ export function LocalBusinessSchema() {
       "addressLocality": CLINIC_INFO.address.city,
       "addressRegion": CLINIC_INFO.address.state,
       "postalCode": CLINIC_INFO.address.cep,
-      "addressCountry": "BR"
+      "addressCountry": CLINIC_INFO.address.country
     },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": CLINIC_INFO.address.coordinates.latitude,
       "longitude": CLINIC_INFO.address.coordinates.longitude
     },
-    "openingHoursSpecification": [
-      {
+    "openingHoursSpecification": CLINIC_INFO.hours.flatMap(({ days, periods }) =>
+      periods.map(({ opens, closes }) => ({
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "08:00",
-        "closes": "12:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "14:00",
-        "closes": "18:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Saturday",
-        "opens": "08:00",
-        "closes": "12:00"
-      }
-    ]
+        "dayOfWeek": days,
+        "opens": opens,
+        "closes": closes
+      }))
+    )
   };
 
   return (
