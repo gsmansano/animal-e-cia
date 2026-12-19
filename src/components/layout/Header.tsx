@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import { CONTENT } from '@/constants/content';
@@ -9,12 +9,36 @@ import { GLOBAL, SECTION } from '@/design-system/classes';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { CloseIcon, MenuIcon } from '@/components/icons';
 import { StaticImage } from '@/components/ui/StaticImage';
+import { useActiveSection } from '@/hooks/useActiveSection';
+
+const SECTION_IDS = CONTENT.header.navLinks.map((link) => link.href.replace('#', ''));
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const activeId = useActiveSection(SECTION_IDS);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const close = () => setIsMobileMenuOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) close();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [isMobileMenuOpen]);
+
+  const isActive = (href: string) => activeId !== null && href === `#${activeId}`;
 
   return (
-    <header className="bg-green-light shadow-md py-3 fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <header ref={headerRef} className="bg-green-light shadow-md py-3 fixed top-0 left-0 right-0 z-50 transition-all duration-300">
       <div className={`${GLOBAL.container} flex items-center justify-between w-full relative`}>
         
         <Link href="/" className={SECTION.header.logo}>
@@ -34,7 +58,8 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className={SECTION.header.navLink}
+              aria-current={isActive(link.href) ? 'true' : undefined}
+              className={`${SECTION.header.navLink} ${isActive(link.href) ? SECTION.header.navLinkActive : SECTION.header.navLinkIdle}`}
             >
               {link.label}
             </Link>
@@ -60,14 +85,15 @@ export function Header() {
       </div>
 
       {isMobileMenuOpen && (
-        <div id="mobile-menu" className={`${SECTION.header.navMobileDrawer} absolute top-[110%] left-1/2 -translate-x-1/2 w-64 md:hidden`}>
-          <nav className="flex flex-col p-4 gap-2">
+        <div id="mobile-menu" className={`${SECTION.header.navMobileDrawer} absolute top-full mt-2 left-4 right-4 md:hidden motion-safe:animate-rise`}>
+          <nav className="flex flex-col p-3 gap-1">
             {CONTENT.header.navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="text-green-dark font-medium py-3 text-center rounded-xl hover:bg-green-light/10 transition-colors"
+                aria-current={isActive(link.href) ? 'true' : undefined}
+                className={`${SECTION.header.mobileNavLink} ${isActive(link.href) ? SECTION.header.mobileNavLinkActive : SECTION.header.mobileNavLinkIdle}`}
               >
                 {link.label}
               </Link>

@@ -12,9 +12,14 @@ export const GLOBAL = {
 export const SECTION = {
   header: {
     logo: "bg-white p-1.5 md:p-2 rounded-xl shadow-sm block",
-    navLink: "text-green-dark font-bold hover:text-green-dark/80 transition-colors",
-    mobileMenuBtn: "text-white p-2 focus:outline-none",
+    navLink: "font-bold transition-colors",
+    navLinkIdle: "text-green-dark hover:text-pink",
+    navLinkActive: "text-pink",
+    mobileMenuBtn: "text-white p-2 rounded-lg focus-visible:outline-2 focus-visible:outline-white",
     navMobileDrawer: "bg-white border-2 border-green-light rounded-2xl shadow-xl",
+    mobileNavLink: "block font-bold py-3 px-4 text-center rounded-xl transition-colors",
+    mobileNavLinkIdle: "text-green-dark hover:bg-green-light/10",
+    mobileNavLinkActive: "text-pink bg-pink/10",
   },
   
   hero: {
