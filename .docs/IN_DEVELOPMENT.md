@@ -1,7 +1,7 @@
 # In development
 
 Updated: 2026-12-19. Work in flight only; loaded every session, keep it short.
-Backlog: `BACKLOG.md` (read only when asked).
+Backlog: `BACKLOG.md` (read only when asked). Owner-side tasks: `OWNER_TASKS.md`.
 
 ## In progress
 - Site v2 on branch `feat/site-v2` (renamed from `chore/project-cleanup-refactor-upgrade`), one PR at the end. SEO first, then UI/UX. Plan with review checkpoints: `.agent/project-roadmap.md`.
