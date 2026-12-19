@@ -1,7 +1,9 @@
 import { CONTENT } from '@/constants/content';
+import { IMAGES } from '@/constants/images';
 import { GLOBAL, SECTION } from '@/design-system/classes';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { Reveal } from '@/components/ui/Reveal';
+import { StaticImage } from '@/components/ui/StaticImage';
 
 export function Hero() {
   return (
@@ -15,17 +17,13 @@ export function Hero() {
             {CONTENT.hero.subtitle}
           </Reveal>
           <Reveal onMount ease="easeOut" delay={0.4}>
-            <WhatsAppButton label={CONTENT.hero.cta} ariaLabel="Fale com a gente no WhatsApp" />
+            <WhatsAppButton label={CONTENT.hero.cta} ariaLabel={CONTENT.hero.ctaAriaLabel} />
           </Reveal>
         </div>
 
         <Reveal from="zoom" onMount duration={0.8} delay={0.3} ease="easeOut" className="w-full aspect-[4/3] lg:aspect-square flex items-center justify-center max-h-[60vh] 2xl:max-h-none">
-          <img 
-            src="/images/hero-1.webp" 
-            alt="Centro Veterinário Animal & Cia" 
-            className={`${SECTION.hero.imagePlaceholder} w-full h-full object-cover object-[center_20%]`} 
-            width="1200"
-            height="1200"
+          <StaticImage image={IMAGES.hero} 
+            className={`${SECTION.hero.imagePlaceholder} w-full h-full object-cover object-[center_20%]`}
             loading="eager" 
             fetchPriority="high" 
           />

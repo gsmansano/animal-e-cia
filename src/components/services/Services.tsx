@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { CONTENT } from "@/constants/content";
 import { GLOBAL, SECTION } from "@/design-system/classes";
+import { StaticImage } from "@/components/ui/StaticImage";
 
 export function Services() {
   return (
@@ -23,12 +24,8 @@ export function Services() {
           return (
             <Reveal key={item.title} distance={30} duration={0.5} margin="-50px" className={`flex flex-col gap-8 items-center ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
               <div className="flex-1 w-full flex items-center justify-center p-4">
-                <img 
-                  src={`/images/service-${index + 1}.webp`} 
-                  alt={item.title} 
-                  className={`${SECTION.services.cardImagePlaceholder} w-full h-auto ${shadowClass}`} 
-                  width="800"
-                  height="600"
+                <StaticImage image={item.image} 
+                  className={`${SECTION.services.cardImagePlaceholder} w-full h-auto ${shadowClass}`}
                   loading="lazy" 
                   decoding="async" 
                 />

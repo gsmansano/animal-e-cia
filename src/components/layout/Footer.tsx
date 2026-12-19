@@ -1,8 +1,10 @@
 import { CLINIC_INFO } from '@/constants/clinic-info';
 import { CONTENT } from '@/constants/content';
+import { IMAGES } from '@/constants/images';
 import { GLOBAL, SECTION } from '@/design-system/classes';
 import { SocialLinks } from '@/components/ui/SocialLinks';
 import { BackToTopButton } from '@/components/ui/BackToTopButton';
+import { StaticImage } from '@/components/ui/StaticImage';
 
 export function Footer() {
   return (
@@ -10,9 +12,7 @@ export function Footer() {
       <div className={`${GLOBAL.container} w-full grid grid-cols-3 gap-y-4 items-center md:grid-cols-[1fr_auto_auto_1fr] md:gap-x-8`}>
         <div className="flex justify-start">
           <div className="bg-white p-2 rounded-xl shadow-sm inline-block">
-            <img
-              src="/images/logo-mobile.webp"
-              alt="Animal & Cia Logo"
+            <StaticImage image={IMAGES.logoMobile}
               className="h-10 md:h-12 w-auto"
               loading="lazy"
               decoding="async"

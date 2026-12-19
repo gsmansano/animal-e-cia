@@ -4,9 +4,11 @@ import { useState } from 'react';
 import Link from 'next/link';
 
 import { CONTENT } from '@/constants/content';
+import { IMAGES } from '@/constants/images';
 import { GLOBAL, SECTION } from '@/design-system/classes';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { CloseIcon, MenuIcon } from '@/components/icons';
+import { StaticImage } from '@/components/ui/StaticImage';
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -16,21 +18,13 @@ export function Header() {
       <div className={`${GLOBAL.container} flex items-center justify-between w-full relative`}>
         
         <Link href="/" className={SECTION.header.logo}>
-          <img 
-            src="/images/logo-desktop.webp" 
-            alt="Animal & Cia Logo" 
-            className="hidden md:block w-auto h-20" 
-            width="2513"
-            height="754"
+          <StaticImage image={IMAGES.logoDesktop} 
+            className="hidden md:block w-auto h-20"
             loading="eager" 
             fetchPriority="high" 
           />
-          <img 
-            src="/images/logo-mobile.webp" 
-            alt="Animal & Cia Logo Mobile" 
-            className="block md:hidden w-auto h-16" 
-            width="1308"
-            height="956"
+          <StaticImage image={IMAGES.logoMobile} 
+            className="block md:hidden w-auto h-16"
             loading="eager" 
             fetchPriority="high" 
           />
@@ -51,7 +45,7 @@ export function Header() {
         <button
           className={`${SECTION.header.mobileMenuBtn} md:hidden absolute left-1/2 -translate-x-1/2`}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Abrir menu"
+          aria-label={CONTENT.header.menuAriaLabel}
           aria-controls="mobile-menu"
           aria-expanded={isMobileMenuOpen}
         >
@@ -60,7 +54,7 @@ export function Header() {
 
         <WhatsAppButton
           label={CONTENT.header.cta}
-          ariaLabel="Fale com a gente no WhatsApp"
+          ariaLabel={CONTENT.header.ctaAriaLabel}
           className="border-2 border-white shadow-md"
           labelClassName="hidden md:inline"
         />

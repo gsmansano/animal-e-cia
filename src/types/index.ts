@@ -34,6 +34,13 @@ export interface ClinicInfo {
   }[];
 }
 
+export interface ImageAsset {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface NavLink {
   label: string;
   href: string;
@@ -42,23 +49,28 @@ export interface NavLink {
 export interface ServiceItem {
   title: string;
   description: string;
+  image: ImageAsset;
 }
 
 export interface TeamMember {
   name: string;
   role: string;
   bio: string[];
+  image: ImageAsset;
 }
 
 export interface ContentDictionary {
   header: {
     navLinks: NavLink[];
     cta: string;
+    ctaAriaLabel: string;
+    menuAriaLabel: string;
   };
   hero: {
     title: string;
     subtitle: string;
     cta: string;
+    ctaAriaLabel: string;
   };
   services: {
     sectionTitle: string;
@@ -72,6 +84,11 @@ export interface ContentDictionary {
   location: {
     sectionTitle: string;
     sectionSubtitle: string;
+    addressLabel: string;
+    hoursLabel: string;
+    routeButton: string;
+    routeAriaLabel: string;
+    mapTitle: string;
     directions: {
       title: string;
       text: string[];
@@ -81,9 +98,17 @@ export interface ContentDictionary {
     sectionTitle: string;
     sectionSubtitle: string;
     buttonText: string;
+    buttonAriaLabel: string;
     qrHelper: string;
+  };
+  social: {
+    followAriaPrefix: string;
   };
   footer: {
     copyright: string;
+    backToTop: {
+      label: string;
+      shortLabel: string;
+    };
   };
 }

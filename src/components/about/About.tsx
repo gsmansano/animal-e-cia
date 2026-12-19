@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { CONTENT } from "@/constants/content";
 import { GLOBAL, SECTION } from "@/design-system/classes";
+import { StaticImage } from "@/components/ui/StaticImage";
 
 export function About() {
   return (
@@ -16,12 +17,8 @@ export function About() {
           <div key={member.name} className={`${GLOBAL.container} grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16`}>
             <Reveal from={index % 2 === 0 ? 'left' : 'right'} distance={30} className="relative">
               <div className={`${SECTION.about.imageOffsetBackground} absolute inset-0 transform translate-x-4 translate-y-4`} />
-              <img 
-                src="/images/about-1.webp" 
-                alt={member.name} 
-                className={`${SECTION.about.image} w-full aspect-[4/5] object-cover object-[center_25%] relative z-10 max-h-[60vh] 2xl:max-h-none`} 
-                width="800"
-                height="1000"
+              <StaticImage image={member.image} 
+                className={`${SECTION.about.image} w-full aspect-[4/5] object-cover object-[center_25%] relative z-10 max-h-[60vh] 2xl:max-h-none`}
                 loading="lazy" 
                 decoding="async" 
               />

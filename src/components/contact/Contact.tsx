@@ -2,9 +2,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CLINIC_INFO } from "@/constants/clinic-info";
 import { SECTION, GLOBAL } from "@/design-system/classes";
 import { CONTENT } from "@/constants/content";
+import { IMAGES } from "@/constants/images";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { PhoneIcon } from "@/components/icons";
+import { StaticImage } from "@/components/ui/StaticImage";
 
 export function Contact() {
   return (
@@ -22,7 +24,7 @@ export function Contact() {
                 <PhoneIcon className="w-6 h-6 text-green-dark" />
                 {CLINIC_INFO.whatsapp.display}
               </p>
-              <WhatsAppButton label={CONTENT.contact.buttonText} ariaLabel="Chame no WhatsApp" />
+              <WhatsAppButton label={CONTENT.contact.buttonText} ariaLabel={CONTENT.contact.buttonAriaLabel} />
             </div>
 
             <SocialLinks
@@ -36,12 +38,8 @@ export function Contact() {
           <Reveal from="right" distance={30} delay={0.2} className="hidden lg:flex lg:justify-center">
             <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center gap-4">
               <p className="font-heading font-bold text-green-dark text-center">{CONTENT.contact.qrHelper}</p>
-              <img 
-                src="/images/qrcode.png" 
-                alt="WhatsApp QR Code" 
-                className="w-72 h-72 object-cover" 
-                width="400"
-                height="400"
+              <StaticImage image={IMAGES.whatsappQrCode} 
+                className="w-72 h-72 object-cover"
                 loading="lazy" 
                 decoding="async" 
               />

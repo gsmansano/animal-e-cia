@@ -1,5 +1,6 @@
 import type { ComponentType, SVGProps } from 'react';
 import { CLINIC_INFO } from '@/constants/clinic-info';
+import { CONTENT } from '@/constants/content';
 import { InstagramIcon, TikTokIcon } from '@/components/icons';
 import type { ClinicInfo } from '@/types';
 
@@ -31,7 +32,7 @@ export function SocialLinks({ className, linkClassName, iconClassName, showHandl
             target="_blank"
             rel="noopener noreferrer"
             className={linkClassName}
-            aria-label={`Siga-nos no ${name}`}
+            aria-label={`${CONTENT.social.followAriaPrefix} ${name}`}
           >
             <Icon className={iconClassName} />
             {showHandle && <span className="font-medium">{profile.handle}</span>}
