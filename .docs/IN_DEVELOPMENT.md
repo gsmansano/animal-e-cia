@@ -4,7 +4,7 @@ Updated: 2026-12-19. Work in flight only; loaded every session, keep it short.
 Backlog: `BACKLOG.md` (read only when asked).
 
 ## In progress
-- Project cleanup, refactor and upgrade on branch `chore/project-cleanup-refactor-upgrade` (single branch). Plan: `.agent/project-roadmap.md` (Phases 0-5). No code changed yet.
+- Site v2 on branch `feat/site-v2` (renamed from `chore/project-cleanup-refactor-upgrade`), one PR at the end. SEO first, then UI/UX. Plan with review checkpoints: `.agent/project-roadmap.md`.
 - Phase 0: INF-02 done. SEO-05 (Google Business Profile access) and PLF-03 (PetLife content) wait on the owner's family; status TBD.
 
 ## Next up (max 3)
@@ -21,7 +21,7 @@ Backlog: `BACKLOG.md` (read only when asked).
 - 2026-08-25: GitHub Actions CI, README CI/CD section, QA phases 1 and 2.
 
 ## Repo state
-- `chore/project-cleanup-refactor-upgrade`: docs-only commits ahead of `main`, not pushed.
+- `feat/site-v2`: docs commits plus REF-04 (`c3dbe46`) ahead of `main`, not pushed.
 - Latest log: `.agents/logs/2026-12-19.md`.
 
 ## Active risks

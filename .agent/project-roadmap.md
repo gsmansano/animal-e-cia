@@ -1,50 +1,54 @@
 # Animal & Cia Landing Page - Roadmap
 
-Current plan, derived from `.docs/BACKLOG.md` (IDs refer to it; scores and effort live there). Single branch: `chore/project-cleanup-refactor-upgrade`. The site is non-critical and handles no sensitive data, so a temporary broken deploy is acceptable. Every merge to `main` still publishes to https://animalecia.vet.br/ through Cloudflare.
+Current plan: site v2, derived from `.docs/BACKLOG.md` (IDs refer to it; scores and effort live there). Single branch `feat/site-v2` (renamed from `chore/project-cleanup-refactor-upgrade`), shipped as one PR. Every merge to `main` publishes to https://animalecia.vet.br/ through Cloudflare.
+
+Priorities, in order: SEO above anything, then UI/UX polish, then template reuse. The site has no backend, so v2 is mostly SEO, UI and UX.
 
 Key requirement: the site stays easy to edit and reusable as a template. A new business site should need changes mostly in `src/constants/`, `src/design-system/` and `public/`.
 
+Working rules for v2:
+- Stop at every checkpoint (CP) for the owner's review; one commit per approved checkpoint.
+- Every checkpoint passes lint, `tsc --noEmit` and `npm run build`; visual checkpoints include before/after screenshots.
+- Brand colors stay (pink, dark green, light green); only lighter and darker shades are added.
+- Services keep the zigzag layout (the owner's mother likes it); polish only.
+- Copy may change for SEO; all copy stays in `CONTENT`. `clinic-info.ts`, `next.config.ts`, `.github/workflows/` and dependencies still need approval first.
+
 ## Phase 0 - Quick confirmations (no code, in parallel)
-- INF-02: check Cloudflare (output `out`, SSL, `www` redirect).
-- SEO-05: request access to the Google Business Profile from the owner's brother.
-- PLF-03: get the PetLife logo, permission, wording and link from the owner's mother.
+- INF-02: done.
+- SEO-05: Google Business Profile access (owner side).
+- PLF-03: PetLife logo, permission, wording and link (owner side).
 
 ## Phase 1 - Cleanup foundation
-- REF-04: remove dead code.
-- REF-01: extract icons and a `WhatsAppButton`.
-- REF-02: fix the Footer's duplicated DOM.
-- REF-03: `Reveal` wrapper, then server components.
+- REF-04: remove dead code (done, `c3dbe46`).
+- CP1: REF-01 icons and `WhatsAppButton`, REF-02 Footer renders once.
+- CP2: REF-03 `Reveal` wrapper (respects `prefers-reduced-motion`), sections become server components (less JS, better Core Web Vitals).
 
-## Phase 2 - Template-ready data
-- TPL-01 and REF-05: single source of truth for business data; copy, `alt` text and hex values out of components.
-- TPL-02: image manifest.
-- TPL-03: rebrand by tokens only (with REF-06, Tailwind v4 `@theme`, if included in this pass).
+## Phase 2 - Single source of truth
+- CP3: REF-06 tokens in Tailwind v4 `@theme` (brand shades, radii, shadows), REF-05 hex values out of classes, repeated `h2` hoisted.
+- CP4: TPL-01 business data in constants (site URL, structured hours, socials, map), REF-05 copy, `alt` and `aria-label` text into `CONTENT`, TPL-02 image manifest.
 
-## Phase 3 - SEO and conversion (the site's purpose)
-- SEO-01: `metadataBase`, canonical, `robots`, `sitemap`.
-- SEO-02: JSON-LD fix.
-- SEO-03: keyword H1.
-- SEO-04: OG image and favicon.
-- UI-02: prefilled WhatsApp message and `tel:` link.
-- SEO-07: single logo image.
-- SEO-06: keyword-aware service titles and `alt` text.
-- UI-03: sticky mobile WhatsApp button.
+## Phase 3 - Technical SEO
+- CP5: SEO-01 `metadataBase`, canonical, `robots.ts`, `sitemap.ts`; SEO-09 remove `keywords` meta; full metadata derived from constants.
+- CP6: SEO-02 JSON-LD (`VeterinaryCare`) built from constants: `url`, `sameAs`, `areaServed`, `hasMap`, `geo`, `openingHoursSpecification`.
+- CP7: SEO-04 OG/Twitter image (1200x630) and favicon set; SEO-07 single logo image; hero LCP preload and font loading check.
 
-## Phase 4 - Features
-- PLF-01, PLF-02: partners list and section, PetLife first (content depends on PLF-03).
-- TPL-04: sections toggled from constants.
-- ANA-01: Cloudflare Web Analytics.
+## Phase 4 - On-page SEO content (owner reviews the copy)
+- CP8: SEO-03 keyword H1 ("veterinário em Brumado"), SEO-06 keyword-aware service titles and descriptive `alt` text, section intros that name the city.
+- CP9: SEO-08 FAQ block with `FAQPage` schema (answers confirmed by the clinic).
+- Decision for the owner: one static page per service (e.g. `/servicos/vacinas`) for more long-tail search reach. Not planned yet.
 
-## Phase 5 - Polish and later
-- TPL-05: README rebrand checklist.
-- TPL-06, TPL-07: rebrand dry run, GitHub template repo.
-- REF-07: small fixes. REF-08: smoke test and Lighthouse CI. REF-09: dependency check.
-- UI-01: general UI tweaks as the owner collects them.
-- SEO-08: FAQ block. SEO-09: remove `keywords` meta.
-- UI-04: emergency messaging. UI-05: social proof (after SEO-05).
-- ANA-02: click tracking, decided after ANA-01 shows real traffic.
+## Phase 5 - Visual upgrade
+- CP10: visual base (type scale, section spacing, soft brand backgrounds, optional wave dividers) and Hero (trust chips with hours and address, "Ver serviços" link, softer image frame).
+- CP11: Services zigzag polish (token shadows, icon or number per service, tighter rhythm on mobile) and About (role label, credential badges).
+- CP12: Location bento (map, address, hours, "Como chegar") and Contact band with UI-02 prefilled WhatsApp message and `tel:` link.
+- CP13: Header active-section indicator and mobile drawer; UI-03 sticky WhatsApp button on mobile.
 
-Ordering note: SEO-02 and SEO-03 are score 2 but come after Phase 2 so the schema and metadata are written once, from the single source of truth.
+## Phase 6 - Quality and release
+- CP14: REF-07 small fixes; accessibility pass (contrast, focus states, landmarks); Lighthouse run on the build.
+- CP15: optional with approval: REF-09 CI Node 22, REF-08 smoke test and Lighthouse CI. Then open the v2 PR.
+
+## Later (after v2)
+- PLF-01, PLF-02 partners (after PLF-03); TPL-04 to TPL-07; ANA-01, ANA-02; UI-01, UI-04, UI-05 (after SEO-05).
 
 ---
 
