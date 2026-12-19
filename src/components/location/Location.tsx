@@ -4,7 +4,7 @@ import { CLINIC_INFO } from "@/constants/clinic-info";
 import { IMAGES } from "@/constants/images";
 import { formatPeriods } from "@/utils/opening-hours";
 import { SECTION, GLOBAL } from "@/design-system/classes";
-import { MapPinIcon } from "@/components/icons";
+import { ClockIcon, MapPinIcon, NavigationIcon } from "@/components/icons";
 import { StaticImage } from "@/components/ui/StaticImage";
 
 export function Location() {
@@ -19,32 +19,39 @@ export function Location() {
             {CONTENT.location.sectionSubtitle}
           </p>
 
-          <div className="space-y-2 mt-4">
-            <p className="font-bold text-green-dark">{CONTENT.location.addressLabel}:</p>
-            <p className="text-slate-600">{CLINIC_INFO.address.full}</p>
-          </div>
+          <div className="flex flex-col gap-4 mt-2">
+            <div className={SECTION.location.infoCard}>
+              <span className={SECTION.location.infoIcon}><MapPinIcon className="w-5 h-5" /></span>
+              <div>
+                <h3 className={SECTION.location.infoTitle}>{CONTENT.location.addressLabel}</h3>
+                <p className={SECTION.location.infoText}>{CLINIC_INFO.address.full}</p>
+              </div>
+            </div>
 
-          <div className="space-y-2">
-            <p className="font-bold text-green-dark">{CONTENT.location.hoursLabel}:</p>
-            {CLINIC_INFO.hours.map((h) => (
-              <p key={h.label} className="text-slate-600">
-                <span className="font-bold">{h.label}:</span> {formatPeriods(h.periods)}
-              </p>
-            ))}
-          </div>
+            <div className={SECTION.location.infoCard}>
+              <span className={SECTION.location.infoIcon}><ClockIcon className="w-5 h-5" /></span>
+              <div>
+                <h3 className={SECTION.location.infoTitle}>{CONTENT.location.hoursLabel}</h3>
+                {CLINIC_INFO.hours.map((h) => (
+                  <p key={h.label} className={SECTION.location.infoText}>
+                    <span className="font-bold">{h.label}:</span> {formatPeriods(h.periods)}
+                  </p>
+                ))}
+              </div>
+            </div>
 
-          <div className="space-y-2">
-            <p className="font-bold text-green-dark">
-              {CONTENT.location.directions.title}:
-            </p>
-            <div className="space-y-4">
-              {CONTENT.location.directions.text.map((paragraph, index) => (
-                <p key={index} className="text-slate-600">{paragraph}</p>
-              ))}
+            <div className={SECTION.location.infoCard}>
+              <span className={SECTION.location.infoIcon}><NavigationIcon className="w-5 h-5" /></span>
+              <div className="space-y-2">
+                <h3 className={SECTION.location.infoTitle}>{CONTENT.location.directions.title}</h3>
+                {CONTENT.location.directions.text.map((paragraph) => (
+                  <p key={paragraph} className={SECTION.location.infoText}>{paragraph}</p>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="pt-4">
+          <div className="pt-2">
             <a
               href={CLINIC_INFO.address.googleMapsRouteLink}
               target="_blank"

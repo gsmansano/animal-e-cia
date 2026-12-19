@@ -1,4 +1,4 @@
-import { CLINIC_INFO } from '@/constants/clinic-info';
+import { WHATSAPP_URL } from '@/utils/whatsapp';
 import { GLOBAL } from '@/design-system/classes';
 import { WhatsAppIcon } from '@/components/icons';
 
@@ -12,7 +12,7 @@ interface WhatsAppButtonProps {
 export function WhatsAppButton({ label, ariaLabel, className = '', labelClassName }: WhatsAppButtonProps) {
   return (
     <a
-      href={CLINIC_INFO.whatsapp.link}
+      href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}

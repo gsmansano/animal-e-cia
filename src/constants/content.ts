@@ -142,10 +142,14 @@ export const CONTENT: ContentDictionary = {
     sectionSubtitle: "Tem alguma dúvida ou precisa agendar uma consulta? Nossa equipe está pronta para atender você e o seu pet com todo o carinho.",
     buttonText: "Tirar Dúvidas",
     buttonAriaLabel: "Chame no WhatsApp",
+    phoneAriaLabel: "Ligar para a Animal & Cia",
     qrHelper: "Escaneie para falar conosco",
   },
   social: {
     followAriaPrefix: "Siga-nos no",
+  },
+  whatsapp: {
+    prefilledMessage: "Olá! Vim pelo site e gostaria de mais informações.",
   },
   footer: {
     copyright: "Todos os direitos reservados.",

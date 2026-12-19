@@ -43,6 +43,10 @@ export const SECTION = {
   location: {
     wrapper: "bg-white",
     bentoItem: "bg-slate-200 rounded-2xl text-slate-500 font-medium",
+    infoCard: "flex gap-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5",
+    infoIcon: "shrink-0 flex items-center justify-center w-11 h-11 rounded-full bg-green-light/15 text-green-dark",
+    infoTitle: "font-heading text-lg font-bold text-green-dark mb-1",
+    infoText: "text-slate-600 leading-relaxed",
   },
 
   faq: {

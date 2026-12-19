@@ -77,6 +77,23 @@ export function ChevronDownIcon(props: IconProps) {
   );
 }
 
+export function ClockIcon(props: IconProps) {
+  return (
+    <Svg {...strokeProps} {...props}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </Svg>
+  );
+}
+
+export function NavigationIcon(props: IconProps) {
+  return (
+    <Svg {...strokeProps} {...props}>
+      <polygon points="3 11 22 2 13 21 11 13 3 11" />
+    </Svg>
+  );
+}
+
 export function MenuIcon(props: IconProps) {
   return (
     <Svg {...strokeProps} {...props}>

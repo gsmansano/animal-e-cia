@@ -123,10 +123,14 @@ export interface ContentDictionary {
     sectionSubtitle: string;
     buttonText: string;
     buttonAriaLabel: string;
+    phoneAriaLabel: string;
     qrHelper: string;
   };
   social: {
     followAriaPrefix: string;
+  };
+  whatsapp: {
+    prefilledMessage: string;
   };
   footer: {
     copyright: string;

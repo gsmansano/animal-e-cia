@@ -20,9 +20,15 @@ export function Contact() {
             </p>
 
             <div className="pt-2">
-              <p className="flex items-center justify-center lg:justify-start gap-3 text-2xl font-bold text-slate-900 mb-6">
-                <PhoneIcon className="w-6 h-6 text-green-dark" />
-                {CLINIC_INFO.whatsapp.display}
+              <p className="flex justify-center lg:justify-start mb-6">
+                <a
+                  href={`tel:${CLINIC_INFO.whatsapp.number}`}
+                  aria-label={`${CONTENT.contact.phoneAriaLabel}: ${CLINIC_INFO.whatsapp.display}`}
+                  className="inline-flex items-center gap-3 text-2xl font-bold text-slate-900 hover:text-green-dark transition-colors"
+                >
+                  <PhoneIcon className="w-6 h-6 text-green-dark" />
+                  {CLINIC_INFO.whatsapp.display}
+                </a>
               </p>
               <WhatsAppButton label={CONTENT.contact.buttonText} ariaLabel={CONTENT.contact.buttonAriaLabel} />
             </div>
