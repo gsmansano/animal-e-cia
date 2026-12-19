@@ -14,57 +14,57 @@ export const CONTENT: ContentDictionary = {
     menuAriaLabel: "Abrir menu",
   },
   hero: {
-    title: "O Cuidado que seu Pet Merece, Perto de Você",
+    title: "Clínica Veterinária em Brumado: Animal & Cia, o\u00A0Cuidado que seu Pet Merece",
     subtitle: "No Centro Veterinário Animal & Cia em Brumado, oferecemos estrutura completa, profissionais qualificados e muito amor para cuidar da saúde do seu melhor amigo.",
     cta: "Como podemos ajudar?",
     ctaAriaLabel: "Fale com a gente no WhatsApp",
   },
   services: {
     sectionTitle: "Nossos Serviços",
-    sectionSubtitle: "Cuidado completo para a saúde e bem-estar do seu melhor amigo.",
+    sectionSubtitle: "Diagnóstico, tratamento e acompanhamento no mesmo lugar, aqui no Centro de Brumado.",
     items: [
       {
-        title: "Consultas",
+        title: "Consultas Veterinárias",
         description: "Atendimento clínico geral com foco no carinho, prevenção e diagnóstico preciso para todas as fases da vida do seu pet.",
         image: IMAGES.services.consultations
       },
       {
-        title: "Vacinas",
+        title: "Vacinação para Cães e Gatos",
         description: "Imunização completa e segura com vacinas importadas de alta qualidade para proteger contra as principais doenças.",
         image: IMAGES.services.vaccines
       },
       {
-        title: "Cirurgias",
+        title: "Cirurgias Veterinárias",
         description: "Centro cirúrgico totalmente equipado para procedimentos gerais e de alta complexidade com total segurança.",
         image: IMAGES.services.surgery
       },
       {
-        title: "Raio-X",
+        title: "Raio-X Digital",
         description: "Diagnóstico por imagem digital rápido e de alta precisão realizado diretamente na estrutura da clínica.",
         image: IMAGES.services.xray
       },
       {
-        title: "Ultrassonografia",
+        title: "Ultrassonografia Veterinária",
         description: "Exames de imagem avançados para avaliações detalhadas de órgãos e tecidos internos.",
         image: IMAGES.services.ultrasound
       },
       {
-        title: "ECG",
+        title: "Eletrocardiograma (ECG)",
         description: "Avaliação cardiológica completa e segura, essencial para check-ups e liberação cirúrgica.",
         image: IMAGES.services.ecg
       },
       {
-        title: "Exames de Sangue",
+        title: "Exames de Sangue e Laboratório",
         description: "Laboratório próprio para resultados rápidos de hemogramas e análises bioquímicas.",
         image: IMAGES.services.bloodTests
       },
       {
-        title: "Internamento",
+        title: "Internamento Veterinário",
         description: "Estrutura monitorada e confortável para a recuperação do seu animal sob cuidados veterinários contínuos.",
         image: IMAGES.services.hospitalization
       },
       {
-        title: "Animais Exóticos",
+        title: "Atendimento a Animais Exóticos",
         description: "Atendimento apropriado para animais não convencionais e exóticos. Todos os pets são bem-vindos.",
         image: IMAGES.services.exotics
       }
@@ -86,8 +86,8 @@ export const CONTENT: ContentDictionary = {
     ]
   },
   location: {
-    sectionTitle: "Onde Estamos",
-    sectionSubtitle: "Venha nos visitar! Nossa clínica possui fácil acesso e excelente infraestrutura para receber você e seu pet.",
+    sectionTitle: "Onde Estamos em Brumado",
+    sectionSubtitle: "Venha nos visitar no Centro de Brumado! Nossa clínica tem fácil acesso e estrutura completa para receber você e seu pet.",
     addressLabel: "Endereço",
     hoursLabel: "Horário de Funcionamento",
     routeButton: "Traçar Rota",
