@@ -7,7 +7,7 @@ Send short answers in chat; they become site copy and structured data.
 - **Emergencies:** do you attend urgências? Only during opening hours, or also outside them (with a phone number)?
 - **Appointments:** walk-in, booked by WhatsApp, or both?
 - **Payment:** which methods (Pix, cards, cash, installments)?
-- **Animals:** dogs and cats only, or also exotics? (A remote branch `feature/exoticos-and-backgrounds` exists; is that still wanted?)
+- **Exotic animals:** the site already lists "Animais Exóticos" (live since 2026-08-29). Which species do you see (birds, rabbits, rodents, reptiles)? Naming them helps people who search for "veterinário de coelho em Brumado" and similar.
 - **Extra services:** pharmacy, bath and grooming, pet shop, home visits? The old metadata mentioned "farmácia veterinária".
 - **Price range:** OK to show a general level such as "$$" in Google data, or leave it out? (Leaving it out is fine.)
 - **Team:** only Dra. Lila on the site, or other vets too? For each extra person: name, role, a short bio and a photo.

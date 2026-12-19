@@ -25,5 +25,6 @@ Backlog: `BACKLOG.md` (read only when asked). Owner-side tasks: `OWNER_TASKS.md`
 - Latest log: `.agents/logs/2026-12-19.md`.
 
 ## Active risks
+- The 2026-10-23 code scan, SEO audit and backlog were written against a stale local `main` (before PR #1: "Animais Exóticos" service and logo watermark). `origin/main` was merged into `feat/site-v2` on 2026-12-19; backlog items that say "8 services" mean 9.
 - Every merge to `main` goes live automatically on https://animalecia.vet.br/ via Cloudflare.
 - Cloudflare builds use their default Node version while CI uses Node 20 (INF-03, low risk).

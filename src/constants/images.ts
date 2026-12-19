@@ -19,5 +19,6 @@ export const IMAGES = {
     ecg: { src: '/images/service-6.webp', alt: 'ECG', width: 1200, height: 628 },
     bloodTests: { src: '/images/service-7.webp', alt: 'Exames de Sangue', width: 1200, height: 628 },
     hospitalization: { src: '/images/service-8.webp', alt: 'Internamento', width: 1200, height: 628 },
+    exotics: { src: '/images/service-9.webp', alt: 'Animais Exóticos', width: 1200, height: 628 },
   },
 } satisfies Record<string, ImageAsset | Record<string, ImageAsset>>;
