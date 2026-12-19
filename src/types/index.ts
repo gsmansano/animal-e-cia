@@ -59,7 +59,6 @@ export interface ContentDictionary {
     title: string;
     subtitle: string;
     cta: string;
-    imagePlaceholder: string;
   };
   services: {
     sectionTitle: string;
@@ -85,15 +84,6 @@ export interface ContentDictionary {
     qrHelper: string;
   };
   footer: {
-    sections: {
-      social: string;
-      contact: string;
-    };
-    subtext: string;
-    qrCode: {
-      label: string;
-      helper: string;
-    };
     copyright: string;
   };
 }

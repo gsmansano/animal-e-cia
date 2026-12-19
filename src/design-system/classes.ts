@@ -6,11 +6,6 @@ export const GLOBAL = {
 
 export const SECTION = {
   header: {
-    wrapper: {
-      base: "transition-all duration-300",
-      scrolled: "bg-green-light shadow-sm py-3",
-      transparent: "bg-transparent py-5",
-    },
     logo: "bg-white p-1.5 md:p-2 rounded-xl shadow-sm block",
     navLink: "text-green-dark font-bold hover:text-green-dark/80 transition-colors",
     mobileMenuBtn: "text-white p-2 focus:outline-none",

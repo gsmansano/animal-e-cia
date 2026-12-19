@@ -14,7 +14,6 @@ export const CONTENT: ContentDictionary = {
     title: "O Cuidado que seu Pet Merece, Perto de Você",
     subtitle: "No Centro Veterinário Animal & Cia em Brumado, oferecemos estrutura completa, profissionais qualificados e muito amor para cuidar da saúde do seu melhor amigo.",
     cta: "Como podemos ajudar?",
-    imagePlaceholder: "Imagem Placeholder",
   },
   services: {
     sectionTitle: "Nossos Serviços",
@@ -87,15 +86,6 @@ export const CONTENT: ContentDictionary = {
     qrHelper: "Escaneie para falar conosco",
   },
   footer: {
-    sections: {
-      social: "Redes Sociais",
-      contact: "Fale Conosco",
-    },
-    subtext: "Centro Veterinário",
-    qrCode: {
-      label: "QR Code",
-      helper: "Escaneie para WhatsApp",
-    },
     copyright: "Todos os direitos reservados.",
   }
 };
