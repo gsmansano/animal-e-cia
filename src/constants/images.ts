@@ -1,8 +1,9 @@
 import { ImageAsset } from '@/types';
 
 export const IMAGES = {
-  logoDesktop: { src: '/images/logo-desktop.webp', alt: 'Animal & Cia Centro Veterinário', width: 2513, height: 754 },
-  logoMobile: { src: '/images/logo-mobile.webp', alt: 'Animal & Cia Centro Veterinário', width: 1255, height: 846 },
+  logoDesktop: { src: '/images/logo-desktop.webp', alt: 'Animal & Cia Centro Veterinário', width: 534, height: 160 },
+  logoMobile: { src: '/images/logo-mobile.webp', alt: 'Animal & Cia Centro Veterinário', width: 256, height: 173 },
+  socialShare: { src: '/images/og-image.jpg', alt: 'Animal & Cia Centro Veterinário em Brumado - BA', width: 1200, height: 630 },
   hero: { src: '/images/hero-1.webp', alt: 'Centro Veterinário Animal & Cia', width: 1000, height: 1000 },
   locationFacade: { src: '/images/location-1.webp', alt: 'Fachada da clínica', width: 1200, height: 628 },
   locationReception: { src: '/images/location-2.webp', alt: 'Recepção da clínica', width: 787, height: 674 },

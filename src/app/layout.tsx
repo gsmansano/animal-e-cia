@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow, Montserrat } from "next/font/google";
 import { LocalBusinessSchema } from "@/components/seo/LocalBusinessSchema";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CLINIC_INFO } from "@/constants/clinic-info";
 import { SEO } from "@/constants/seo";
+import { IMAGES } from "@/constants/images";
 import "./globals.css";
 
 const barlow = Barlow({
   variable: "--font-barlow",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["700"],
 });
 
 const montserrat = Montserrat({
@@ -36,7 +37,22 @@ export const metadata: Metadata = {
     siteName: CLINIC_INFO.name,
     locale: SEO.openGraph.locale,
     type: 'website',
+    images: [
+      {
+        url: IMAGES.socialShare.src,
+        width: IMAGES.socialShare.width,
+        height: IMAGES.socialShare.height,
+        alt: IMAGES.socialShare.alt,
+      },
+    ],
   },
+  twitter: {
+    card: 'summary_large_image',
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: SEO.themeColor,
 };
 
 export default function RootLayout({
@@ -51,6 +67,9 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex flex-col font-sans text-slate-900 bg-slate-50">
+        <noscript>
+          <style>{'[style*="opacity:0"]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
         <LocalBusinessSchema />
         <Header />
         {children}

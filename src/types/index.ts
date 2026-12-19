@@ -131,6 +131,7 @@ export interface SeoMetadata {
   title: string;
   titleTemplate: string;
   description: string;
+  themeColor: string;
   openGraph: {
     title: string;
     description: string;

@@ -18,16 +18,15 @@ export function Header() {
       <div className={`${GLOBAL.container} flex items-center justify-between w-full relative`}>
         
         <Link href="/" className={SECTION.header.logo}>
-          <StaticImage image={IMAGES.logoDesktop} 
-            className="hidden md:block w-auto h-20"
-            loading="eager" 
-            fetchPriority="high" 
-          />
-          <StaticImage image={IMAGES.logoMobile} 
-            className="block md:hidden w-auto h-16"
-            loading="eager" 
-            fetchPriority="high" 
-          />
+          <picture>
+            <source
+              media="(min-width: 768px)"
+              srcSet={IMAGES.logoDesktop.src}
+              width={IMAGES.logoDesktop.width}
+              height={IMAGES.logoDesktop.height}
+            />
+            <StaticImage image={IMAGES.logoMobile} className="block w-auto h-16 md:h-20" loading="eager" />
+          </picture>
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 bg-white px-6 py-2 rounded-full shadow-sm">
