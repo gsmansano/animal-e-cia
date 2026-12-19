@@ -66,6 +66,11 @@ export interface ServiceItem {
   image: ImageAsset;
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface TeamMember {
   name: string;
   role: string;
@@ -107,6 +112,11 @@ export interface ContentDictionary {
       title: string;
       text: string[];
     };
+  };
+  faq: {
+    sectionTitle: string;
+    sectionSubtitle: string;
+    items: FaqItem[];
   };
   contact: {
     sectionTitle: string;

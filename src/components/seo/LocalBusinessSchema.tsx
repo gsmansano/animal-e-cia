@@ -74,9 +74,22 @@ export function LocalBusinessSchema() {
     "publisher": { "@id": clinicId }
   };
 
+  const faq = {
+    "@type": "FAQPage",
+    "@id": `${siteUrl}#faq`,
+    "mainEntity": CONTENT.faq.items.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer
+      }
+    }))
+  };
+
   const schema = {
     "@context": "https://schema.org",
-    "@graph": [clinic, website]
+    "@graph": [clinic, website, faq]
   };
 
   return (

@@ -40,8 +40,15 @@ export const SECTION = {
     bentoItem: "bg-slate-200 rounded-2xl text-slate-500 font-medium",
   },
 
-  contact: {
+  faq: {
     wrapper: "py-20 bg-slate-50",
+    item: "group bg-white rounded-2xl border border-slate-200 shadow-sm open:shadow-md transition-shadow",
+    question: "font-heading text-lg xl:text-xl font-bold text-green-dark",
+    answer: "text-slate-600 text-base xl:text-lg leading-relaxed",
+  },
+
+  contact: {
+    wrapper: "py-20 bg-white",
   },
 
   footer: {

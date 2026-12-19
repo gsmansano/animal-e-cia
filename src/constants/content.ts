@@ -7,6 +7,7 @@ export const CONTENT: ContentDictionary = {
       { label: 'Serviços', href: '#servicos' },
       { label: 'Sobre', href: '#sobre' },
       { label: 'Localização', href: '#localizacao' },
+      { label: 'Dúvidas', href: '#duvidas' },
       { label: 'Contato', href: '#contato' },
     ],
     cta: "Fale com a gente!",
@@ -101,6 +102,40 @@ export const CONTENT: ContentDictionary = {
         "Utilize o botão abaixo para traçar a rota exata no seu GPS!"
       ]
     },
+  },
+  faq: {
+    sectionTitle: "Perguntas Frequentes",
+    sectionSubtitle: "Tire suas dúvidas sobre o atendimento na Animal & Cia. Não encontrou o que procurava? Fale com a gente pelo WhatsApp!",
+    items: [
+      {
+        question: "Preciso agendar a consulta?",
+        answer: "Atendemos com e sem agendamento, mas recomendamos agendar com antecedência pelo WhatsApp. Assim garantimos o melhor horário para você e seu pet."
+      },
+      {
+        question: "Quais formas de pagamento vocês aceitam?",
+        answer: "Aceitamos Pix, dinheiro e cartões de débito e crédito."
+      },
+      {
+        question: "Quanto tempo demora o resultado do exame de sangue?",
+        answer: "Temos laboratório próprio na clínica. Os exames de sangue básicos ficam prontos no mesmo dia, muitas vezes em poucos minutos."
+      },
+      {
+        question: "Vocês fazem castração e outras cirurgias?",
+        answer: "Sim! Fazemos castração de cães e gatos e outras cirurgias, como remoção de tumores, amputações e desobstruções. Antes de qualquer cirurgia, o pet passa por uma consulta e, quando necessário, por exames pré-operatórios."
+      },
+      {
+        question: "Vocês atendem animais exóticos?",
+        answer: "Sim, atendemos coelhos, aves e tartarugas, além de cães e gatos. Para outras espécies, fale com a gente antes de vir."
+      },
+      {
+        question: "Vocês têm farmácia ou pet shop?",
+        answer: "Temos uma pequena farmácia e pet shop com medicamentos, suplementos, petiscos, roupas cirúrgicas e colares elizabetanos. E vem mais por aí! Não trabalhamos com ração, banho e tosa ou atendimento domiciliar."
+      },
+      {
+        question: "Tem onde estacionar?",
+        answer: "Sim. A clínica fica no Centro de Brumado, é fácil de encontrar e tem estacionamento público em frente."
+      }
+    ]
   },
   contact: {
     sectionTitle: "Fale com a gente!",
