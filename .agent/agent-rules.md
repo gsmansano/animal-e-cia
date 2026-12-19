@@ -6,7 +6,7 @@ Precedence: the code is the source of truth. Where this file disagrees with the 
 
 - **Framework:** Next.js 16 (App Router), purely static export (`output: 'export'`, `images.unoptimized: true`).
 - **Language:** TypeScript 5, strict mode, zero `any`.
-- **Styling & Motion:** Tailwind CSS v4 (configured through `tailwind.config.ts` via `@config` in `globals.css`), Framer Motion.
+- **Styling & Motion:** Tailwind CSS v4 (CSS-first: `@theme` tokens in `src/design-system/theme.css`, imported by `globals.css`), Framer Motion.
 - **Backend & Database:** None. No backend APIs, databases or runtime server dependencies.
 
 ## 2. Localization & Clean Code Standards
@@ -17,7 +17,7 @@ Precedence: the code is the source of truth. Where this file disagrees with the 
 
 ## 3. UI Architecture & Performance
 
-- **Design system:** colors and typography tokens live in `src/design-system/` (`colors.ts`, `typography.ts`) and are consumed by `tailwind.config.ts`. No arbitrary hex values in components.
+- **Design system:** colors, fonts and shadows are `@theme` tokens in `src/design-system/theme.css`. No arbitrary hex values in components.
 - **Class strings:** reusable visual class strings (colors, typography, buttons, wrappers) live in `src/design-system/classes.ts`. Structural layout classes (grid, flex, margins, padding) stay inline in the JSX.
 - **Content dictionary:** UI text lives in the `CONTENT` constant in `src/constants/content.ts`. Business data (address, WhatsApp, hours, social) lives in `src/constants/clinic-info.ts`. Never hardcode copy in components.
 - **Typing:** global constants are typed with explicit interfaces from `src/types/index.ts`, not just `as const`.
@@ -39,11 +39,10 @@ animal-e-cia/
 ├── public/images/          # WebP assets, QR code
 ├── src/
 │   ├── app/                # layout.tsx, page.tsx, globals.css
-│   ├── components/         # about, contact, hero, layout, location, seo, services
+│   ├── components/         # about, contact, hero, icons, layout, location, seo, services, ui
 │   ├── constants/          # clinic-info.ts, content.ts
-│   ├── design-system/      # classes.ts, colors.ts, typography.ts
+│   ├── design-system/      # classes.ts, theme.css
 │   └── types/              # index.ts
 ├── next.config.ts
-├── tailwind.config.ts
 └── tsconfig.json
 ```

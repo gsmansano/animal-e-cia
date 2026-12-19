@@ -1,0 +1,16 @@
+@theme {
+  --color-pink: #EA005E;
+  --color-green-dark: #1A5A29;
+  --color-green-light: #8CC63F;
+
+  --shadow-hero: 0 20px 35px -12px var(--color-pink);
+  --shadow-hero-lg: 0 20px 60px -12px var(--color-pink);
+  --shadow-offset-dark: -12px 12px 20px -5px var(--color-green-dark);
+  --shadow-offset-light: 12px 12px 20px -5px var(--color-green-light);
+  --shadow-glow-light: 0 0 20px -5px var(--color-green-light);
+}
+
+@theme inline {
+  --font-sans: var(--font-montserrat), sans-serif;
+  --font-heading: var(--font-barlow), sans-serif;
+}

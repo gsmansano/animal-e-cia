@@ -15,10 +15,11 @@ Reasons and history: `DECISIONS.md` (read on demand). Code is the source of trut
 ## Frontend / Modules
 - [built] Next.js App Router with `output: 'export'` and `images.unoptimized: true`. No backend, API routes, database or runtime server code.
 - [built] TypeScript strict, zero `any`. Tailwind CSS v4 and Framer Motion.
-- [built] Components live in `src/components/<section>/`: about, contact, hero, layout, location, seo, services.
+- [built] Components live in `src/components/<section>/`: about, contact, hero, layout, location, seo, services. Shared pieces: `icons/` (raw SVG icons) and `ui/` (`WhatsAppButton`, `SocialLinks`, `Reveal`, `BackToTopButton`).
+- [built] Sections are server components; `"use client"` only in `Header`, `Reveal` and `BackToTopButton`.
 - [built] All UI copy lives in the `CONTENT` constant in `src/constants/content.ts`. Business data (address, WhatsApp, hours) lives in `src/constants/clinic-info.ts`. Never hardcode copy in components.
 - [built] Global constants are typed with explicit interfaces from `src/types/index.ts`, not just `as const`.
-- [built] Design tokens (`colors.ts`, `typography.ts`) and reusable Tailwind class strings (`classes.ts`) live in `src/design-system/`. No arbitrary hex values in components.
+- [built] Design tokens (colors, fonts, shadows) are Tailwind v4 `@theme` variables in `src/design-system/theme.css`; reusable Tailwind class strings live in `src/design-system/classes.ts`. No arbitrary hex values in components.
 - [built] Only visual tokens go into `classes.ts`. Structural layout classes (grid, flex, margins, padding) stay inline in the JSX.
 - [built] Tailwind is written mobile-first (`md:`, `lg:`, `xl:` to scale up).
 - [built] Icons are raw inline SVGs. `lucide-react` and other icon libraries are banned.

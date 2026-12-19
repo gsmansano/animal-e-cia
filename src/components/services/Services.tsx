@@ -1,15 +1,15 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { CONTENT } from "@/constants/content";
-import { SECTION } from "@/design-system/classes";
+import { GLOBAL, SECTION } from "@/design-system/classes";
 
 export function Services() {
   return (
     <section id="servicos" className={SECTION.services.wrapper}>
       <div className="text-center max-w-2xl mx-auto mb-16 px-6">
-        <Reveal as="h2" className={`${SECTION.services.h2} mb-4`}>
+        <Reveal as="h2" className={`${GLOBAL.sectionTitle} mb-4`}>
           {CONTENT.services.sectionTitle}
         </Reveal>
-        <Reveal as="p" delay={0.1} className={SECTION.services.p}>
+        <Reveal as="p" delay={0.1} className={GLOBAL.sectionLead}>
           {CONTENT.services.sectionSubtitle}
         </Reveal>
       </div>
@@ -17,8 +17,8 @@ export function Services() {
       <div className="flex flex-col gap-x-12 md:gap-x-16 gap-y-4 md:gap-y-6 mt-12 max-w-5xl mx-auto px-6">
         {CONTENT.services.items.map((item, index) => {
           const shadowClass = index % 2 === 0 
-            ? 'shadow-[-12px_12px_20px_-5px_#1A5A29]' 
-            : 'shadow-[12px_12px_20px_-5px_#8CC63F]';
+            ? 'shadow-offset-dark' 
+            : 'shadow-offset-light';
 
           return (
             <Reveal key={item.title} distance={30} duration={0.5} margin="-50px" className={`flex flex-col gap-8 items-center ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>

@@ -1,13 +1,13 @@
 import { CLINIC_INFO } from '@/constants/clinic-info';
 import { CONTENT } from '@/constants/content';
-import { SECTION } from '@/design-system/classes';
+import { GLOBAL, SECTION } from '@/design-system/classes';
 import { SocialLinks } from '@/components/ui/SocialLinks';
 import { BackToTopButton } from '@/components/ui/BackToTopButton';
 
 export function Footer() {
   return (
     <footer className={SECTION.footer.wrapper}>
-      <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-3 gap-y-4 items-center md:grid-cols-[1fr_auto_auto_1fr] md:gap-x-8">
+      <div className={`${GLOBAL.container} w-full grid grid-cols-3 gap-y-4 items-center md:grid-cols-[1fr_auto_auto_1fr] md:gap-x-8`}>
         <div className="flex justify-start">
           <div className="bg-white p-2 rounded-xl shadow-sm inline-block">
             <img

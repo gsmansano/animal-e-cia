@@ -1,19 +1,19 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { CONTENT } from "@/constants/content";
-import { SECTION } from "@/design-system/classes";
+import { GLOBAL, SECTION } from "@/design-system/classes";
 
 export function About() {
   return (
     <section id="sobre" className={SECTION.about.wrapper}>
       <div className="text-center max-w-2xl mx-auto mb-16 px-6">
-        <Reveal as="h2" className={`${SECTION.about.h2} mb-4`}>
+        <Reveal as="h2" className={`${GLOBAL.sectionTitle} mb-4`}>
           {CONTENT.about.sectionTitle}
         </Reveal>
       </div>
 
       <div className="space-y-24">
         {CONTENT.about.team.map((member, index) => (
-          <div key={member.name} className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+          <div key={member.name} className={`${GLOBAL.container} grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16`}>
             <Reveal from={index % 2 === 0 ? 'left' : 'right'} distance={30} className="relative">
               <div className={`${SECTION.about.imageOffsetBackground} absolute inset-0 transform translate-x-4 translate-y-4`} />
               <img 

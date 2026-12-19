@@ -1,17 +1,17 @@
 import { CONTENT } from '@/constants/content';
-import { SECTION } from '@/design-system/classes';
+import { GLOBAL, SECTION } from '@/design-system/classes';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { Reveal } from '@/components/ui/Reveal';
 
 export function Hero() {
   return (
     <section className={`${SECTION.hero.wrapper} relative overflow-hidden`}>
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div className={`${GLOBAL.container} grid grid-cols-1 lg:grid-cols-2 gap-12 items-center`}>
         <div className="flex flex-col items-start">
           <Reveal as="h1" onMount ease="easeOut" className={`${SECTION.hero.h1} mb-6`}>
             {CONTENT.hero.title}
           </Reveal>
-          <Reveal as="p" onMount ease="easeOut" delay={0.2} className={`${SECTION.hero.p} mb-8 max-w-lg`}>
+          <Reveal as="p" onMount ease="easeOut" delay={0.2} className={`${GLOBAL.sectionLead} mb-8 max-w-lg`}>
             {CONTENT.hero.subtitle}
           </Reveal>
           <Reveal onMount ease="easeOut" delay={0.4}>

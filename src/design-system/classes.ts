@@ -1,5 +1,7 @@
 export const GLOBAL = {
   container: "max-w-7xl mx-auto px-6",
+  sectionTitle: "font-heading text-3xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-bold text-green-dark",
+  sectionLead: "text-slate-600 text-lg xl:text-xl",
   primaryButton: "inline-block bg-pink text-white font-bold py-3 px-6 rounded-lg hover:bg-pink/90 transition-colors",
   secondaryButton: "inline-block bg-green-dark text-white font-bold py-3 px-6 rounded-lg hover:bg-green-dark/90 transition-colors",
 } as const;
@@ -15,20 +17,16 @@ export const SECTION = {
   hero: {
     wrapper: "pt-32 pb-16 md:pt-40 md:pb-24 bg-slate-50",
     h1: "font-heading text-4xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-green-dark leading-tight",
-    p: "text-lg xl:text-xl text-slate-600",
-    imagePlaceholder: "bg-green-light/20 rounded-3xl border-4 lg:border-4 border-white shadow-[0_20px_35px_-12px_#EA005E] lg:shadow-[0_20px_60px_-12px_#EA005E] text-green-dark/50 font-medium font-heading overflow-hidden",
+    imagePlaceholder: "bg-green-light/20 rounded-3xl border-4 lg:border-4 border-white shadow-hero lg:shadow-hero-lg text-green-dark/50 font-medium font-heading overflow-hidden",
   },
   
   services: {
     wrapper: "py-12 bg-white",
-    h2: "font-heading text-3xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-bold text-green-dark",
-    p: "text-slate-600 text-lg xl:text-xl",
     cardImagePlaceholder: "rounded-2xl object-cover",
   },
   
   about: {
     wrapper: "py-20 bg-slate-50",
-    h2: "font-heading text-3xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-bold text-green-dark",
     imageOffsetBackground: "bg-pink/20 rounded-2xl",
     image: "bg-slate-100 rounded-2xl shadow-lg text-slate-400 font-medium",
     name: "font-heading text-2xl lg:text-2xl xl:text-3xl 2xl:text-4xl font-bold text-green-dark",
@@ -38,15 +36,11 @@ export const SECTION = {
   
   location: {
     wrapper: "py-20 bg-white",
-    h2: "font-heading text-3xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-bold text-green-dark",
-    p: "text-slate-600 text-lg xl:text-xl",
     bentoItem: "bg-slate-200 rounded-2xl text-slate-500 font-medium",
   },
 
   contact: {
     wrapper: "py-20 bg-slate-50",
-    h2: "font-heading text-3xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-bold text-green-dark",
-    p: "text-slate-600 text-lg xl:text-xl",
   },
 
   footer: {

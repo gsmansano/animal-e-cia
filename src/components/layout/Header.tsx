@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 
 import { CONTENT } from '@/constants/content';
-import { SECTION } from '@/design-system/classes';
+import { GLOBAL, SECTION } from '@/design-system/classes';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { CloseIcon, MenuIcon } from '@/components/icons';
 
@@ -13,7 +13,7 @@ export function Header() {
 
   return (
     <header className="bg-green-light shadow-md py-3 fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between w-full relative">
+      <div className={`${GLOBAL.container} flex items-center justify-between w-full relative`}>
         
         <Link href="/" className={SECTION.header.logo}>
           <img 

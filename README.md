@@ -47,10 +47,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 │   ├── app/                # Next.js App Router (page.tsx, layout.tsx)
 │   ├── components/         # Modular UI Components (Hero, Services, Location, SEO, etc.)
 │   ├── constants/          # Strictly typed content dictionaries
-│   ├── design-system/      # Centralized visual CSS tokens
+│   ├── design-system/      # theme.css (Tailwind v4 @theme tokens) and classes.ts
 │   └── types/              # Global TypeScript interfaces
 ├── public/                 # Static assets (WebP images, QR code)
-├── tailwind.config.ts      # Tailwind configuration and theme extension
 └── next.config.ts          # Next.js configuration (static export enabled)
 ```
 
