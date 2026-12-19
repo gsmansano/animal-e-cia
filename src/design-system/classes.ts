@@ -1,6 +1,8 @@
 export const GLOBAL = {
   container: "max-w-7xl mx-auto px-6 relative z-10",
-  sectionTitle: "font-heading text-3xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-bold text-green-dark",
+  section: "py-12 md:py-16",
+  sectionTitle: "font-heading text-3xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-bold text-green-dark after:block after:w-16 after:h-1 after:mt-4 after:rounded-full after:bg-pink",
+  sectionTitleCentered: "after:mx-auto",
   sectionLead: "text-slate-600 text-lg xl:text-xl",
   primaryButton: "inline-block bg-pink text-white font-bold py-3 px-6 rounded-lg hover:bg-pink/90 transition-colors",
   secondaryButton: "inline-block bg-green-dark text-white font-bold py-3 px-6 rounded-lg hover:bg-green-dark/90 transition-colors",
@@ -16,18 +18,18 @@ export const SECTION = {
   },
   
   hero: {
-    wrapper: "pt-32 pb-16 md:pt-40 md:pb-24 bg-slate-50",
+    wrapper: "pt-28 pb-12 md:pt-36 md:pb-16 bg-linear-to-b from-slate-50 via-slate-50 to-white",
     h1: "font-heading text-4xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-green-dark leading-tight",
     imagePlaceholder: "bg-green-light/20 rounded-3xl border-4 lg:border-4 border-white shadow-hero lg:shadow-hero-lg text-green-dark/50 font-medium font-heading overflow-hidden",
   },
   
   services: {
-    wrapper: "py-12 bg-white",
+    wrapper: "bg-white",
     cardImagePlaceholder: "rounded-2xl object-cover",
   },
   
   about: {
-    wrapper: "py-20 bg-slate-50",
+    wrapper: "bg-slate-50",
     imageOffsetBackground: "bg-pink/20 rounded-2xl",
     image: "bg-slate-100 rounded-2xl shadow-lg text-slate-400 font-medium",
     name: "font-heading text-2xl lg:text-2xl xl:text-3xl 2xl:text-4xl font-bold text-green-dark",
@@ -36,19 +38,19 @@ export const SECTION = {
   },
   
   location: {
-    wrapper: "py-20 bg-white",
+    wrapper: "bg-white",
     bentoItem: "bg-slate-200 rounded-2xl text-slate-500 font-medium",
   },
 
   faq: {
-    wrapper: "py-20 bg-slate-50",
+    wrapper: "bg-slate-50",
     item: "group bg-white rounded-2xl border border-slate-200 shadow-sm open:shadow-md transition-shadow",
     question: "font-heading text-lg xl:text-xl font-bold text-green-dark",
     answer: "text-slate-600 text-base xl:text-lg leading-relaxed",
   },
 
   contact: {
-    wrapper: "py-20 bg-white",
+    wrapper: "bg-white",
   },
 
   footer: {

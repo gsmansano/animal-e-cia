@@ -9,7 +9,7 @@ import { StaticImage } from "@/components/ui/StaticImage";
 
 export function Location() {
   return (
-    <section id="localizacao" className={SECTION.location.wrapper}>
+    <section id="localizacao" className={`${GLOBAL.section} ${SECTION.location.wrapper}`}>
       <div className={`${GLOBAL.container} grid grid-cols-1 lg:grid-cols-2 gap-12 items-start`}>
         <Reveal from="left" distance={30} className="flex flex-col space-y-6">
           <h2 className={GLOBAL.sectionTitle}>

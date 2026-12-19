@@ -10,11 +10,11 @@ import { StaticImage } from "@/components/ui/StaticImage";
 
 export function Contact() {
   return (
-    <section id="contato" className={SECTION.contact.wrapper}>
+    <section id="contato" className={`${GLOBAL.section} ${SECTION.contact.wrapper}`}>
       <div className={GLOBAL.container}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
           <Reveal from="left" distance={30} className="space-y-6 text-center lg:text-left">
-            <h2 className={GLOBAL.sectionTitle}>{CONTENT.contact.sectionTitle}</h2>
+            <h2 className={`${GLOBAL.sectionTitle} ${GLOBAL.sectionTitleCentered} lg:after:mx-0`}>{CONTENT.contact.sectionTitle}</h2>
             <p className={GLOBAL.sectionLead}>
               {CONTENT.contact.sectionSubtitle}
             </p>

@@ -5,9 +5,9 @@ import { ChevronDownIcon } from "@/components/icons";
 
 export function Faq() {
   return (
-    <section id="duvidas" className={SECTION.faq.wrapper}>
-      <div className="relative z-10 text-center max-w-2xl mx-auto mb-12 px-6">
-        <Reveal as="h2" className={`${GLOBAL.sectionTitle} mb-4`}>
+    <section id="duvidas" className={`${GLOBAL.section} ${SECTION.faq.wrapper}`}>
+      <div className="relative z-10 text-center max-w-2xl mx-auto mb-10 px-6">
+        <Reveal as="h2" className={`${GLOBAL.sectionTitle} ${GLOBAL.sectionTitleCentered} mb-4`}>
           {CONTENT.faq.sectionTitle}
         </Reveal>
         <Reveal as="p" delay={0.1} className={GLOBAL.sectionLead}>

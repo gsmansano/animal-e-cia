@@ -5,16 +5,16 @@ import { StaticImage } from "@/components/ui/StaticImage";
 
 export function About() {
   return (
-    <section id="sobre" className={SECTION.about.wrapper}>
-      <div className="relative z-10 text-center max-w-2xl mx-auto mb-16 px-6">
-        <Reveal as="h2" className={`${GLOBAL.sectionTitle} mb-4`}>
+    <section id="sobre" className={`${GLOBAL.section} ${SECTION.about.wrapper}`}>
+      <div className="relative z-10 text-center max-w-2xl mx-auto mb-10 px-6">
+        <Reveal as="h2" className={`${GLOBAL.sectionTitle} ${GLOBAL.sectionTitleCentered} mb-4`}>
           {CONTENT.about.sectionTitle}
         </Reveal>
       </div>
 
-      <div className="relative z-10 space-y-24">
+      <div className="relative z-10 space-y-16">
         {CONTENT.about.team.map((member, index) => (
-          <div key={member.name} className={`${GLOBAL.container} grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16`}>
+          <div key={member.name} className={`${GLOBAL.container} grid grid-cols-1 lg:grid-cols-2 gap-12 items-center`}>
             <Reveal from={index % 2 === 0 ? 'left' : 'right'} distance={30} className="relative">
               <div className={`${SECTION.about.imageOffsetBackground} absolute inset-0 transform translate-x-4 translate-y-4`} />
               <StaticImage image={member.image} 
