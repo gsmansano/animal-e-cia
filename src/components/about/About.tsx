@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/ui/Reveal";
 import { CONTENT } from "@/constants/content";
 import { SECTION } from "@/design-system/classes";
 
@@ -8,27 +6,15 @@ export function About() {
   return (
     <section id="sobre" className={SECTION.about.wrapper}>
       <div className="text-center max-w-2xl mx-auto mb-16 px-6">
-        <motion.h2 
-          className={`${SECTION.about.h2} mb-4`}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
+        <Reveal as="h2" className={`${SECTION.about.h2} mb-4`}>
           {CONTENT.about.sectionTitle}
-        </motion.h2>
+        </Reveal>
       </div>
 
       <div className="space-y-24">
         {CONTENT.about.team.map((member, index) => (
           <div key={member.name} className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
-            <motion.div 
-              className="relative"
-              initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-            >
+            <Reveal from={index % 2 === 0 ? 'left' : 'right'} distance={30} className="relative">
               <div className={`${SECTION.about.imageOffsetBackground} absolute inset-0 transform translate-x-4 translate-y-4`} />
               <img 
                 src="/images/about-1.webp" 
@@ -39,15 +25,9 @@ export function About() {
                 loading="lazy" 
                 decoding="async" 
               />
-            </motion.div>
+            </Reveal>
             
-            <motion.div 
-              className="space-y-6"
-              initial={{ opacity: 0, x: index % 2 === 0 ? 30 : -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
+            <Reveal from={index % 2 === 0 ? 'right' : 'left'} distance={30} delay={0.2} className="space-y-6">
               <div>
                 <h3 className={SECTION.about.name}>{member.name}</h3>
                 <p className={SECTION.about.role}>{member.role}</p>
@@ -60,7 +40,7 @@ export function About() {
                   </p>
                 ))}
               </div>
-            </motion.div>
+            </Reveal>
           </div>
         ))}
       </div>

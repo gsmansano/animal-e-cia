@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/ui/Reveal";
 import { CLINIC_INFO } from "@/constants/clinic-info";
 import { SECTION, GLOBAL } from "@/design-system/classes";
 import { CONTENT } from "@/constants/content";
@@ -13,13 +11,7 @@ export function Contact() {
     <section id="contato" className={SECTION.contact.wrapper}>
       <div className={GLOBAL.container}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
-          <motion.div 
-            className="space-y-6 text-center lg:text-left"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-          >
+          <Reveal from="left" distance={30} className="space-y-6 text-center lg:text-left">
             <h2 className={SECTION.contact.h2}>{CONTENT.contact.sectionTitle}</h2>
             <p className={SECTION.contact.p}>
               {CONTENT.contact.sectionSubtitle}
@@ -39,15 +31,9 @@ export function Contact() {
               iconClassName="w-6 h-6"
               showHandle
             />
-          </motion.div>
+          </Reveal>
 
-          <motion.div 
-            className="hidden lg:flex lg:justify-center"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
+          <Reveal from="right" distance={30} delay={0.2} className="hidden lg:flex lg:justify-center">
             <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center gap-4">
               <p className="font-heading font-bold text-green-dark text-center">{CONTENT.contact.qrHelper}</p>
               <img 
@@ -60,7 +46,7 @@ export function Contact() {
                 decoding="async" 
               />
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

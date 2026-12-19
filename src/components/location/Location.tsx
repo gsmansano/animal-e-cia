@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/ui/Reveal";
 import { CONTENT } from "@/constants/content";
 import { CLINIC_INFO } from "@/constants/clinic-info";
 import { SECTION, GLOBAL } from "@/design-system/classes";
@@ -10,13 +8,7 @@ export function Location() {
   return (
     <section id="localizacao" className={SECTION.location.wrapper}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-7xl mx-auto px-6 items-start">
-        <motion.div
-          className="flex flex-col space-y-6"
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
+        <Reveal from="left" distance={30} className="flex flex-col space-y-6">
           <h2 className={SECTION.location.h2}>
             {CONTENT.location.sectionTitle}
           </h2>
@@ -63,15 +55,9 @@ export function Location() {
               <span>Traçar Rota</span>
             </a>
           </div>
-        </motion.div>
+        </Reveal>
 
-        <motion.div
-          className="grid grid-cols-2 gap-4"
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
+        <Reveal from="right" distance={30} delay={0.2} className="grid grid-cols-2 gap-4">
           <div className="col-span-2 aspect-video flex items-center justify-center">
             <img 
               src="/images/location-1.webp" 
@@ -105,7 +91,7 @@ export function Location() {
               referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

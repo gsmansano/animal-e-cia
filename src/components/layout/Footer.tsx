@@ -1,16 +1,10 @@
-"use client";
-
 import { CLINIC_INFO } from '@/constants/clinic-info';
 import { CONTENT } from '@/constants/content';
 import { SECTION } from '@/design-system/classes';
 import { SocialLinks } from '@/components/ui/SocialLinks';
-import { ChevronUpIcon } from '@/components/icons';
+import { BackToTopButton } from '@/components/ui/BackToTopButton';
 
 export function Footer() {
-  const handleScrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <footer className={SECTION.footer.wrapper}>
       <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-3 gap-y-4 items-center md:grid-cols-[1fr_auto_auto_1fr] md:gap-x-8">
@@ -37,17 +31,7 @@ export function Footer() {
         </div>
 
         <div className="flex justify-end">
-          <button
-            onClick={handleScrollToTop}
-            className="flex items-center gap-2 text-sm font-bold text-white hover:text-white/80 transition-colors group"
-            aria-label="Voltar ao topo"
-          >
-            <span className="hidden md:inline">Voltar ao topo</span>
-            <span className="inline md:hidden text-xs">Topo</span>
-            <div className="bg-white/20 group-hover:bg-white/40 p-2 rounded-full transition-colors">
-              <ChevronUpIcon className="w-4 h-4" />
-            </div>
-          </button>
+          <BackToTopButton />
         </div>
       </div>
     </footer>
