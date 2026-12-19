@@ -20,20 +20,23 @@ export const SECTION = {
   hero: {
     wrapper: "pt-28 pb-12 md:pt-36 md:pb-16 bg-linear-to-b from-slate-50 via-slate-50 to-white",
     h1: "font-heading text-4xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-green-dark leading-tight",
-    imagePlaceholder: "bg-green-light/20 rounded-3xl border-4 lg:border-4 border-white shadow-hero lg:shadow-hero-lg text-green-dark/50 font-medium font-heading overflow-hidden",
+    image: "bg-green-light/20 rounded-3xl border-4 border-white shadow-hero lg:shadow-hero-lg overflow-hidden",
   },
   
   services: {
     wrapper: "bg-white",
-    cardImagePlaceholder: "rounded-2xl object-cover",
+    imageFrame: "w-full overflow-hidden rounded-2xl",
+    image: "w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
+    title: "font-heading text-2xl font-bold text-green-dark",
+    description: "text-slate-600 text-lg leading-relaxed",
   },
   
   about: {
     wrapper: "bg-slate-50",
     imageOffsetBackground: "bg-pink/20 rounded-2xl",
-    image: "bg-slate-100 rounded-2xl shadow-lg text-slate-400 font-medium",
+    image: "bg-slate-100 rounded-2xl shadow-lg",
     name: "font-heading text-2xl lg:text-2xl xl:text-3xl 2xl:text-4xl font-bold text-green-dark",
-    role: "text-pink font-semibold text-lg",
+    role: "inline-block mt-3 rounded-full bg-pink/10 px-4 py-1 text-pink font-semibold text-sm md:text-base",
     bioText: "text-base xl:text-lg text-slate-600 leading-relaxed",
   },
   

@@ -22,17 +22,15 @@ export function Services() {
             : 'shadow-offset-light';
 
           return (
-            <Reveal key={item.title} distance={30} duration={0.5} margin="-50px" className={`flex flex-col gap-8 items-center ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
-              <div className="flex-1 w-full flex items-center justify-center p-4">
-                <StaticImage image={item.image} 
-                  className={`${SECTION.services.cardImagePlaceholder} w-full h-auto ${shadowClass}`}
-                  loading="lazy" 
-                  decoding="async" 
-                />
+            <Reveal key={item.title} distance={30} duration={0.5} margin="-50px" className={`group flex flex-col gap-4 md:gap-8 items-center ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
+              <div className="flex-1 w-full flex items-center justify-center p-2 md:p-4">
+                <div className={`${SECTION.services.imageFrame} ${shadowClass}`}>
+                  <StaticImage image={item.image} className={SECTION.services.image} loading="lazy" decoding="async" />
+                </div>
               </div>
-              <div className="flex-1 space-y-4">
-                <h3 className="font-heading text-2xl font-bold text-green-dark">{item.title}</h3>
-                <p className="font-sans text-slate-600 text-lg leading-relaxed">{item.description}</p>
+              <div className="flex-1 space-y-3 md:space-y-4">
+                <h3 className={SECTION.services.title}>{item.title}</h3>
+                <p className={SECTION.services.description}>{item.description}</p>
               </div>
             </Reveal>
           );

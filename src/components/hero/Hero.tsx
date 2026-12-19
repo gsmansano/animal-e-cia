@@ -22,7 +22,7 @@ export function Hero() {
 
         <div className="motion-safe:animate-settle w-full aspect-[4/3] lg:aspect-square flex items-center justify-center max-h-[60vh] 2xl:max-h-none">
           <StaticImage image={IMAGES.hero} 
-            className={`${SECTION.hero.imagePlaceholder} w-full h-full object-cover object-[center_20%]`}
+            className={`${SECTION.hero.image} w-full h-full object-cover object-[center_20%]`}
             loading="eager" 
             fetchPriority="high" 
           />

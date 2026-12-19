@@ -15,13 +15,15 @@ export function About() {
       <div className="relative z-10 space-y-16">
         {CONTENT.about.team.map((member, index) => (
           <div key={member.name} className={`${GLOBAL.container} grid grid-cols-1 lg:grid-cols-2 gap-12 items-center`}>
-            <Reveal from={index % 2 === 0 ? 'left' : 'right'} distance={30} className="relative">
-              <div className={`${SECTION.about.imageOffsetBackground} absolute inset-0 transform translate-x-4 translate-y-4`} />
-              <StaticImage image={member.image} 
-                className={`${SECTION.about.image} w-full aspect-[4/5] object-cover object-[center_25%] relative z-10 max-h-[60vh] 2xl:max-h-none`}
-                loading="lazy" 
-                decoding="async" 
-              />
+            <Reveal from={index % 2 === 0 ? 'left' : 'right'} distance={30} className="pr-5 pb-5">
+              <div className="relative">
+                <div className={`${SECTION.about.imageOffsetBackground} absolute inset-0 translate-x-5 translate-y-5`} />
+                <StaticImage image={member.image}
+                  className={`${SECTION.about.image} relative w-full aspect-[4/5] object-cover object-[center_25%] max-h-[60vh] 2xl:max-h-none`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </Reveal>
             
             <Reveal from={index % 2 === 0 ? 'right' : 'left'} distance={30} delay={0.2} className="space-y-6">
