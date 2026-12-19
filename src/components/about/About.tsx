@@ -19,6 +19,7 @@ export function About() {
               <div className="relative">
                 <div className={`${SECTION.about.imageOffsetBackground} absolute inset-0 translate-x-5 translate-y-5`} />
                 <StaticImage image={member.image}
+                  sizes="(min-width: 1024px) 600px, calc(100vw - 68px)"
                   className={`${SECTION.about.image} relative w-full aspect-[4/5] object-cover object-[center_25%] max-h-[60vh] 2xl:max-h-none`}
                   loading="lazy"
                   decoding="async"

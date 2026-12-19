@@ -3,6 +3,7 @@ import { Barlow, Montserrat } from "next/font/google";
 import { LocalBusinessSchema } from "@/components/seo/LocalBusinessSchema";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 import { CLINIC_INFO } from "@/constants/clinic-info";
 import { SEO } from "@/constants/seo";
 import { IMAGES } from "@/constants/images";
@@ -68,12 +69,13 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col font-sans text-slate-900 bg-slate-50">
         <noscript>
-          <style>{'[style*="opacity:0"]{opacity:1!important;transform:none!important}'}</style>
+          <style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style>
         </noscript>
         <LocalBusinessSchema />
         <Header />
         {children}
         <Footer />
+        <RevealObserver />
       </body>
     </html>
   );

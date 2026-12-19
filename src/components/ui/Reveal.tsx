@@ -1,10 +1,7 @@
-'use client';
+import type { CSSProperties, ReactNode } from 'react';
 
-import type { ReactNode } from 'react';
-import { MotionConfig, motion, type Easing } from 'framer-motion';
-
-type RevealTag = 'div' | 'h1' | 'h2' | 'p';
-type RevealFrom = 'up' | 'left' | 'right' | 'zoom';
+type RevealTag = 'div' | 'h2' | 'p';
+type RevealFrom = 'up' | 'left' | 'right';
 
 interface RevealProps {
   children: ReactNode;
@@ -13,60 +10,38 @@ interface RevealProps {
   distance?: number;
   delay?: number;
   duration?: number;
-  ease?: Easing;
-  onMount?: boolean;
-  margin?: `${number}px`;
   className?: string;
 }
 
-const MOTION_TAGS = {
-  div: motion.div,
-  h1: motion.h1,
-  h2: motion.h2,
-  p: motion.p,
-} as const;
-
-function hiddenState(from: RevealFrom, distance: number) {
+function hiddenTransform(from: RevealFrom, distance: number): string {
   switch (from) {
     case 'up':
-      return { opacity: 0, y: distance };
+      return `translateY(${distance}px)`;
     case 'left':
-      return { opacity: 0, x: -distance };
+      return `translateX(-${distance}px)`;
     case 'right':
-      return { opacity: 0, x: distance };
-    case 'zoom':
-      return { opacity: 0, scale: 0.95 };
+      return `translateX(${distance}px)`;
   }
 }
 
 export function Reveal({
   children,
-  as = 'div',
+  as: Tag = 'div',
   from = 'up',
   distance = 20,
   delay = 0,
   duration = 0.6,
-  ease,
-  onMount = false,
-  margin = '-100px',
   className,
 }: RevealProps) {
-  const Tag = MOTION_TAGS[as];
-  const visible = { opacity: 1, x: 0, y: 0, scale: 1 };
-  const trigger = onMount
-    ? { animate: visible }
-    : { whileInView: visible, viewport: { once: true, margin } };
+  const style = {
+    '--reveal-from': hiddenTransform(from, distance),
+    '--reveal-delay': `${delay}s`,
+    '--reveal-duration': `${duration}s`,
+  } as CSSProperties;
 
   return (
-    <MotionConfig reducedMotion="user">
-      <Tag
-        className={className}
-        initial={hiddenState(from, distance)}
-        transition={{ duration, delay, ease }}
-        {...trigger}
-      >
-        {children}
-      </Tag>
-    </MotionConfig>
+    <Tag data-reveal="" className={className} style={style}>
+      {children}
+    </Tag>
   );
 }

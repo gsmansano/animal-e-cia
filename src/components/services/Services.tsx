@@ -22,10 +22,10 @@ export function Services() {
             : 'shadow-offset-light';
 
           return (
-            <Reveal key={item.title} distance={30} duration={0.5} margin="-50px" className={`group flex flex-col gap-4 md:gap-8 items-center ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
+            <Reveal key={item.title} distance={30} duration={0.5} className={`group flex flex-col gap-4 md:gap-8 items-center ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
               <div className="flex-1 w-full flex items-center justify-center p-2 md:p-4">
                 <div className={`${SECTION.services.imageFrame} ${shadowClass}`}>
-                  <StaticImage image={item.image} className={SECTION.services.image} loading="lazy" decoding="async" />
+                  <StaticImage image={item.image} sizes="(min-width: 768px) 470px, calc(100vw - 64px)" className={SECTION.services.image} loading="lazy" decoding="async" />
                 </div>
               </div>
               <div className="flex-1 space-y-3 md:space-y-4">

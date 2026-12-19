@@ -67,7 +67,7 @@ export function Location() {
 
         <Reveal from="right" distance={30} delay={0.2} className="grid grid-cols-2 gap-4">
           <div className="col-span-2 aspect-video flex items-center justify-center">
-            <StaticImage image={IMAGES.locationFacade} 
+            <StaticImage image={IMAGES.locationFacade} sizes="(min-width: 1024px) 600px, calc(100vw - 48px)" 
               className={`${SECTION.location.bentoItem} shadow-glow-light w-full h-full object-cover`}
               loading="lazy" 
               decoding="async" 

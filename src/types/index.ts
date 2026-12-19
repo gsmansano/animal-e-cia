@@ -48,11 +48,17 @@ export interface ClinicInfo {
   hours: OpeningHours[];
 }
 
+export interface ImageVariant {
+  src: string;
+  width: number;
+}
+
 export interface ImageAsset {
   src: string;
   alt: string;
   width: number;
   height: number;
+  variants?: ImageVariant[];
 }
 
 export interface NavLink {
