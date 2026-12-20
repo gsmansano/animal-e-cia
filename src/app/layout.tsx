@@ -1,14 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow, Montserrat } from "next/font/google";
 import { LocalBusinessSchema } from "@/components/seo/LocalBusinessSchema";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { RevealObserver } from "@/components/ui/RevealObserver";
+import { CLINIC_INFO } from "@/constants/clinic-info";
+import { SEO } from "@/constants/seo";
+import { IMAGES } from "@/constants/images";
 import "./globals.css";
 
 const barlow = Barlow({
   variable: "--font-barlow",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["700"],
 });
 
 const montserrat = Montserrat({
@@ -18,34 +22,39 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(CLINIC_INFO.siteUrl),
   title: {
-    default: "Animal & Cia | Centro Veterinário em Brumado - BA",
-    template: "%s | Animal & Cia",
+    default: SEO.title,
+    template: SEO.titleTemplate,
   },
-  description:
-    "Centro Veterinário referência em Brumado, Bahia. Oferecemos consultas, exames de sangue, raio-x, ultrassom, cirurgias e internação para o seu pet.",
-  keywords: [
-    "centro veterinário",
-    "clínica veterinária",
-    "Brumado",
-    "Bahia",
-    "veterinário",
-    "exames veterinários",
-    "raio-x animal",
-    "ultrassom veterinário",
-    "cirurgia veterinária",
-    "internação pet",
-    "farmácia veterinária",
-  ],
+  description: SEO.description,
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: "Animal & Cia | Centro Veterinário em Brumado",
-    description:
-      "Centro Veterinário referência em Brumado, Bahia. Oferecemos consultas, exames laboratoriais, imagem, cirurgias e internação.",
-    locale: "pt_BR",
-    type: "website",
+    title: SEO.openGraph.title,
+    description: SEO.openGraph.description,
+    url: '/',
+    siteName: CLINIC_INFO.name,
+    locale: SEO.openGraph.locale,
+    type: 'website',
+    images: [
+      {
+        url: IMAGES.socialShare.src,
+        width: IMAGES.socialShare.width,
+        height: IMAGES.socialShare.height,
+        alt: IMAGES.socialShare.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: SEO.themeColor,
+};
 
 export default function RootLayout({
   children,
@@ -59,10 +68,14 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex flex-col font-sans text-slate-900 bg-slate-50">
+        <noscript>
+          <style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
         <LocalBusinessSchema />
         <Header />
         {children}
         <Footer />
+        <RevealObserver />
       </body>
     </html>
   );

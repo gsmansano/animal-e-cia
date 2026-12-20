@@ -1,108 +1,56 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/ui/Reveal";
 import { CLINIC_INFO } from "@/constants/clinic-info";
 import { SECTION, GLOBAL } from "@/design-system/classes";
 import { CONTENT } from "@/constants/content";
+import { IMAGES } from "@/constants/images";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { PhoneIcon } from "@/components/icons";
+import { StaticImage } from "@/components/ui/StaticImage";
 
 export function Contact() {
   return (
-    <section id="contato" className={SECTION.contact.wrapper}>
+    <section id="contato" className={`${GLOBAL.section} ${SECTION.contact.wrapper}`}>
       <div className={GLOBAL.container}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
-          {/* Column 1: Contact Details */}
-          <motion.div 
-            className="space-y-6 text-center lg:text-left"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className={SECTION.contact.h2}>{CONTENT.contact.sectionTitle}</h2>
-            <p className={SECTION.contact.p}>
+          <Reveal from="left" distance={30} className="space-y-6 text-center lg:text-left">
+            <h2 className={`${GLOBAL.sectionTitle} ${GLOBAL.sectionTitleCentered} lg:after:mx-0`}>{CONTENT.contact.sectionTitle}</h2>
+            <p className={GLOBAL.sectionLead}>
               {CONTENT.contact.sectionSubtitle}
             </p>
 
             <div className="pt-2">
-              <p className="flex items-center justify-center lg:justify-start gap-3 text-2xl font-bold text-slate-900 mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-green-dark">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                {CLINIC_INFO.whatsapp.display}
+              <p className="flex justify-center lg:justify-start mb-6">
+                <a
+                  href={`tel:${CLINIC_INFO.whatsapp.number}`}
+                  aria-label={`${CONTENT.contact.phoneAriaLabel}: ${CLINIC_INFO.whatsapp.display}`}
+                  className="inline-flex items-center gap-3 text-2xl font-bold text-slate-900 hover:text-green-dark transition-colors"
+                >
+                  <PhoneIcon className="w-6 h-6 text-green-dark" />
+                  {CLINIC_INFO.whatsapp.display}
+                </a>
               </p>
-              <a
-                href={CLINIC_INFO.whatsapp.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Chame no WhatsApp"
-                className={`${GLOBAL.primaryButton} !inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap`}
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-                </svg>
-                <span>{CONTENT.contact.buttonText}</span>
-              </a>
+              <WhatsAppButton label={CONTENT.contact.buttonText} />
             </div>
 
-            <div className="pt-6 flex flex-row items-center justify-center lg:justify-start gap-8">
-              <a href={CLINIC_INFO.social.instagram.link} target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-green-dark transition-colors flex items-center gap-2" aria-label="Siga-nos no Instagram">
-                <svg
-                  className="w-6 h-6"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
-                <span className="font-medium">{CLINIC_INFO.social.instagram.handle}</span>
-              </a>
-              <a href={CLINIC_INFO.social.tiktok.link} target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-green-dark transition-colors flex items-center gap-2" aria-label="Siga-nos no TikTok">
-                <svg
-                  className="w-6 h-6"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-                </svg>
-                <span className="font-medium">{CLINIC_INFO.social.tiktok.handle}</span>
-              </a>
-            </div>
-          </motion.div>
+            <SocialLinks
+              className="pt-6 flex flex-row items-center justify-center lg:justify-start gap-8"
+              linkClassName="text-slate-600 hover:text-green-dark transition-colors flex items-center gap-2"
+              iconClassName="w-6 h-6"
+              showHandle
+            />
+          </Reveal>
 
-          {/* Column 2: Desktop QR Code */}
-          <motion.div 
-            className="hidden lg:flex lg:justify-center"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
+          <Reveal from="right" distance={30} delay={0.2} className="hidden lg:flex lg:justify-center">
             <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center gap-4">
               <p className="font-heading font-bold text-green-dark text-center">{CONTENT.contact.qrHelper}</p>
-              <img 
-                src="/images/qrcode.png" 
-                alt="WhatsApp QR Code" 
-                className="w-72 h-72 object-cover" 
-                width="400"
-                height="400"
+              <StaticImage image={IMAGES.whatsappQrCode} 
+                className="w-72 h-72 object-cover"
                 loading="lazy" 
                 decoding="async" 
               />
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>
