@@ -14,7 +14,7 @@ Work from the project root. The project commands `/catchup` and `/wrap` live in 
 
 ## Project
 
-Animal & Cia: static landing page for a veterinary clinic in Brumado, BA. Next.js (App Router, static export), React, TypeScript strict, Tailwind CSS v4, Framer Motion. Section blueprint and clinic data: `.agent/ui-spec.md`. Roadmap: `.agent/project-roadmap.md`.
+Animal & Cia: static landing page for a veterinary clinic in Brumado, BA. Next.js (App Router, static export), React, TypeScript strict, Tailwind CSS v4, CSS scroll reveal (no animation library). Section blueprint and clinic data: `.agent/ui-spec.md`. Roadmap: `.agent/project-roadmap.md`.
 
 ## Hard rules
 
@@ -36,8 +36,10 @@ Animal & Cia: static landing page for a veterinary clinic in Brumado, BA. Next.j
 - `npm run dev`: dev server at http://localhost:3000.
 - `npm run build`: static export to `/out`; also the check that no dynamic logic leaked in.
 - `npm run lint`: ESLint.
-- Type-check: `npx tsc --noEmit`.
-- Tests: none configured.
+- Type-check: `npm run typecheck`.
+- Smoke test (after a build): `npm run test:smoke`.
+- Lighthouse CI (after a build): `npm run lighthouse`.
+- Node 24, pinned in `.nvmrc`.
 
 ## Architecture
 

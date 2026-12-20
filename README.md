@@ -7,7 +7,7 @@ A premium, high-performance static landing page for the Animal & Cia veterinary 
 - **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
 - **Library:** [React 19](https://react.dev/)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **Animations:** [Framer Motion 13](https://www.framer.com/motion/)
+- **Animations:** CSS transitions with a single IntersectionObserver (no animation library)
 - **Language:** [TypeScript 5](https://www.typescriptlang.org/) (strict)
 
 ## 🏗 Architecture Highlights
@@ -20,9 +20,11 @@ A premium, high-performance static landing page for the Animal & Cia veterinary 
 
 ## 🔄 CI/CD
 
-A GitHub Actions pipeline is configured to automatically run on every push and pull request to the `main` branch. It enforces code quality by executing:
-- **ESLint** and **TypeScript** type-checking (`tsc --noEmit`).
+A GitHub Actions pipeline is configured to automatically run on every push and pull request to the `main` branch. It runs on Node 24 (pinned in `.nvmrc`) and executes:
+- **ESLint** and **TypeScript** type-checking (`npm run lint`, `npm run typecheck`).
 - **Static Export Verification** (`npm run build`) to guarantee that no dynamic server-side logic has accidentally leaked into the codebase.
+- **Smoke Test** (`npm run test:smoke`): checks the exported page for its SEO tags, valid JSON-LD, every section, the WhatsApp and phone links, `robots.txt`, `sitemap.xml` and that every referenced image exists.
+- **Lighthouse CI** (`npm run lighthouse`, config in `lighthouserc.json`): fails the run if Accessibility, Best Practices or SEO drop below 100, and warns if Performance drops below 70. Reports are uploaded as a run artifact.
 
 ## 💻 Getting Started
 

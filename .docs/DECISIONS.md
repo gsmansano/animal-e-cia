@@ -23,10 +23,19 @@ Reasons and history. Newest last. Not imported at startup; read when asked.
 
 - 2026-12-19 **`www.animalecia.vet.br` redirects (301) to `https://animalecia.vet.br`.** The apex is the single canonical host; `www` is a proxied placeholder DNS record (`AAAA 100::`) plus a Cloudflare redirect rule on the hostname, keeping the path and query string. Domain is registered at registro.br with DNS on Cloudflare.
 
+- 2026-12-19 **Site v2 on one branch (`feat/site-v2`, renamed) with one PR**, built in reviewed checkpoints (CP1–CP15). SEO comes before visual work.
+- 2026-12-19 **Site content limits (owner):** no prices, price range or service detail (such as vaccine types); no team members besides Dra. Lila; emergencies not marketed and the clinic is never called a hospital; exotic animals kept low-key; no grooming, home visits or pet food claims. "+30 anos" is Dra. Lila's career.
+- 2026-12-19 **Services keep the zigzag layout** (owner preference); polished, not replaced. The dinosaur QR code stays.
+- 2026-12-19 **framer-motion removed.** Scroll reveal is CSS (`[data-reveal]` in `theme.css`) plus one client `RevealObserver`; less main-thread work on mobile, same look, visible without JS.
+- 2026-12-19 **Responsive images are manual `-600.webp` variants** listed in the `IMAGES` manifest; `StaticImage` builds `srcset`.
+- 2026-12-19 **Node 24 everywhere, pinned in `.nvmrc`.** Node 20 reached end of life in April 2026 and Lighthouse CI needs 22.19 or newer.
+- 2026-12-19 **CI gates:** lint, type-check, static build, a dependency-free smoke test and Lighthouse CI (Accessibility, SEO, Best Practices must be 100; Performance warns below 70). Reports stay as run artifacts, never public storage.
+- 2026-12-19 **No floating mobile WhatsApp button (UI-03):** the fixed mobile header already has one.
+- 2026-12-19 **Major upgrades deferred:** ESLint 10 and TypeScript 7 need their own migration.
+
 ## Open
 - Remove `.agent/` (rules, roadmap, ui-spec, `.logs`) after review? Contents were folded or linked, originals kept.
 - Google Business Profile is managed by the owner's brother; access to be requested (SEO-05).
 - PetLife content, logo permission and wording still needed from the owner's mother (PLF-03).
-- Status of Milestone 5 steps (hero carousel, final copy, Lighthouse run): TBD.
 
 ## Ideas (not decided)

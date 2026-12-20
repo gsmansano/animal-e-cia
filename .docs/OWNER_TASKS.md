@@ -49,7 +49,7 @@ From your mother or PetLife:
 - Where the button goes: a PetLife page link, or a WhatsApp message to the clinic (send the exact text).
 
 ## 5. Cloudflare settings (about 5 minutes each)
-- **Node version (INF-03):** in the Cloudflare project for the site, open Settings > Variables and Secrets (build variables), add `NODE_VERSION` = `20`, save, and redeploy. CI uses Node 20, so the builds match.
+- **Node version (INF-03):** the repo now pins Node 24 in `.nvmrc`, which Cloudflare's build reads by itself. After the v2 deploy, open the latest build log and check that it says Node 24. If it shows another version, open Settings > Variables and Secrets (build variables), add `NODE_VERSION` = `24`, save, and redeploy.
 - **Web Analytics (ANA-01):** Cloudflare dashboard > Analytics & Logs > Web Analytics > Add a site > `animalecia.vet.br`, and choose automatic setup since the site is proxied by Cloudflare. It is free, uses no cookies and needs no banner.
 Send back: a note when each is done.
 

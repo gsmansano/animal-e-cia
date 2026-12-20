@@ -43,3 +43,6 @@ next-env.d.ts
 # Agent Workspace Logs
 /.agent/.logs/
 /.agents/logs/
+
+# lighthouse ci
+/.lighthouseci/

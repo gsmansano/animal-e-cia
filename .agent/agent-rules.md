@@ -6,7 +6,7 @@ Precedence: the code is the source of truth. Where this file disagrees with the 
 
 - **Framework:** Next.js 16 (App Router), purely static export (`output: 'export'`, `images.unoptimized: true`).
 - **Language:** TypeScript 5, strict mode, zero `any`.
-- **Styling & Motion:** Tailwind CSS v4 (CSS-first: `@theme` tokens in `src/design-system/theme.css`, imported by `globals.css`), Framer Motion.
+- **Styling & Motion:** Tailwind CSS v4 (CSS-first: `@theme` tokens in `src/design-system/theme.css`, imported by `globals.css`); scroll reveal is CSS (`[data-reveal]`) plus `RevealObserver`, no animation library.
 - **Backend & Database:** None. No backend APIs, databases or runtime server dependencies.
 
 ## 2. Localization & Clean Code Standards
